@@ -84,7 +84,7 @@
         font-weight: 400;
       }
 
-      /* Directional underline sweep (editorial signature) */
+      /* Directional underline sweep */
       .u-link {
         position: relative;
         display: inline-block;
@@ -228,10 +228,9 @@
         width: 100%;
         height: 1.5px;
         background: var(--ink);
-        transition: transform 0.3s var(--ease);
       }
 
-      /* Fullscreen Index Overlay (+ Portfolio) */
+      /* Fullscreen Index Overlay */
       .index-overlay {
         position: fixed;
         inset: 0;
@@ -309,7 +308,6 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: opacity 0.35s var(--ease);
       }
 
       .index-bottom {
@@ -358,7 +356,6 @@
         font-style: italic;
         font-size: 0.42em;
         letter-spacing: -0.01em;
-        vertical-align: baseline;
       }
 
       .hero-tagline-block {
@@ -425,6 +422,7 @@
       }
 
       .gallery-media-box {
+        position: relative;
         width: 100%;
         aspect-ratio: 3 / 4;
         background: var(--placeholder);
@@ -435,11 +433,37 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform 0.8s var(--ease), opacity 0.5s ease;
+        transition: transform 0.8s var(--ease), opacity 0.65s ease;
       }
 
-      .gallery-card:hover .gallery-media-box img {
+      /* Auto-cycling Slideshow Stack inside editorial cards */
+      .slide-stack img {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 0.9s ease, transform 0.9s var(--ease);
+      }
+
+      .slide-stack img.active {
+        opacity: 1;
+      }
+
+      .gallery-card:hover .gallery-media-box img,
+      .story-item:hover .story-media-wrap img {
         transform: scale(1.03);
+      }
+
+      .slide-badge {
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
+        z-index: 3;
+        background: rgba(255, 255, 255, 0.88);
+        color: var(--ink);
+        padding: 4px 8px;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
       }
 
       .gallery-caption {
@@ -459,7 +483,7 @@
         font-weight: 400;
       }
 
-      /* Middle Editorial Statement (Strapline) */
+      /* Middle Editorial Statement */
       .strapline-section {
         position: relative;
         z-index: 12;
@@ -482,7 +506,7 @@
         font-style: italic;
       }
 
-      /* Selected Stories 3-Column Masonry Editorial Grid */
+      /* Stories 3-Column Editorial Grid */
       .stories-section {
         margin-top: clamp(96px, 18vh, 210px);
         padding: 0 14px;
@@ -554,9 +578,14 @@
       }
 
       .story-media-wrap {
+        position: relative;
         width: 100%;
         background: var(--placeholder);
         overflow: hidden;
+      }
+
+      .story-media-wrap.is-slideshow {
+        aspect-ratio: 4 / 5;
       }
 
       .story-media-wrap img {
@@ -565,8 +594,9 @@
         transition: transform 0.75s var(--ease);
       }
 
-      .story-item:hover .story-media-wrap img {
-        transform: scale(1.025);
+      .story-media-wrap.is-slideshow img {
+        height: 100%;
+        object-fit: cover;
       }
 
       .story-label {
@@ -629,7 +659,6 @@
       .studio-kicker {
         font-size: 14px;
         font-weight: 500;
-        letter-spacing: 0.01em;
       }
 
       .studio-lead {
@@ -683,7 +712,7 @@
         max-width: 360px;
       }
 
-      /* Full-Viewport Minimalist Gray Footer (vivmgmt signature) */
+      /* Full-Viewport Minimalist Gray Footer */
       .site-footer {
         margin-top: clamp(96px, 16vh, 180px);
         min-height: min(92svh, 860px);
@@ -706,7 +735,6 @@
         font-family: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
         font-size: clamp(28px, 3.2vw, 46px);
         line-height: 0.98;
-        letter-spacing: 0.005em;
         color: var(--ink);
       }
 
@@ -768,12 +796,12 @@
         padding-bottom: 6px;
       }
 
-      /* Lightbox Modal */
+      /* Interactive Slideshow Lightbox Modal */
       .lightbox {
         position: fixed;
         inset: 0;
         z-index: 600;
-        background: rgba(255, 255, 255, 0.96);
+        background: rgba(255, 255, 255, 0.97);
         backdrop-filter: blur(8px);
         display: none;
         align-items: center;
@@ -794,9 +822,13 @@
         align-items: center;
       }
 
+      .lightbox-stage {
+        position: relative;
+      }
+
       .lightbox-img-box {
         background: var(--placeholder);
-        max-height: 82vh;
+        max-height: 78vh;
         overflow: hidden;
         display: flex;
         align-items: center;
@@ -805,8 +837,38 @@
 
       .lightbox-img-box img {
         width: 100%;
-        max-height: 82vh;
+        max-height: 78vh;
         object-fit: contain;
+      }
+
+      .lightbox-nav {
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .lightbox-nav.hidden {
+        display: none;
+      }
+
+      .lb-nav-btns {
+        display: flex;
+        gap: 8px;
+      }
+
+      .lb-nav-btn {
+        background: var(--btn-bg);
+        padding: 8px 14px;
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .lb-nav-btn:hover {
+        background: var(--ink);
+        color: var(--bg);
       }
 
       .lightbox-info h3 {
@@ -845,7 +907,7 @@
         color: var(--bg);
       }
 
-      /* Slide-Over Inquiry Drawer (Inquire +) */
+      /* Slide-Over Inquiry Drawer */
       .drawer-backdrop {
         position: fixed;
         inset: 0;
@@ -989,7 +1051,6 @@
         text-align: left;
       }
 
-      /* Responsive */
       @media (max-width: 991px) {
         .nav-slash-list {
           display: none;
@@ -1111,7 +1172,7 @@
       </div>
     </div>
 
-    <!-- Fullscreen Portfolio Index Overlay (+ Portfolio) -->
+    <!-- Fullscreen Portfolio Index Overlay -->
     <div class="index-overlay" id="indexOverlay" aria-hidden="true">
       <button type="button" class="overlay-close" id="closeIndex">
         <span>×</span>
@@ -1131,18 +1192,18 @@
             </button>
           </li>
           <li>
-            <button type="button" data-jump-filter="portrait" data-preview="images/toad-river-portrait.webp">
-              Editorial <em>Portraits</em>
+            <button type="button" data-jump-filter="portrait" data-preview="images/bridal-portrait.jpg">
+              Bridal <em>&amp; Portraits</em>
             </button>
           </li>
           <li>
-            <button type="button" data-jump-filter="family" data-preview="images/toad-river-family.webp">
+            <button type="button" data-jump-filter="editorial" data-preview="images/blue-archway.webp">
+              Editorial <em>Slideshows</em>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-jump-filter="family" data-preview="images/family-lawn.jpg">
               Family <em>&amp; Lifestyle</em>
-            </button>
-          </li>
-          <li>
-            <button type="button" data-jump-section="#services" data-preview="images/blue-door.webp">
-              Commercial <em>+ DoP</em>
             </button>
           </li>
         </ul>
@@ -1174,7 +1235,7 @@
           </div>
         </div>
 
-        <!-- 5-Column Staggered Full-Bleed Showcase -->
+        <!-- 5-Column Staggered Full-Bleed Showcase (with Pinned Slideshow Cycling) -->
         <div class="parallax-wrap">
           <div class="parallax-track" id="parallaxTrack">
             <!-- Column 1 -->
@@ -1182,30 +1243,35 @@
               <button
                 type="button"
                 class="gallery-card"
-                data-img="images/coastal-walk.webp"
+                data-slides="images/coastal-walk.webp,images/beach-surf.webp,images/shoreline-grace.webp,images/coastal-embrace.webp,images/beach-candid.webp"
                 data-title="A Walk on the Beach"
-                data-cat="Wedding · Golden Hour"
-                data-desc="Sunlit coastal portrait in crisp white attire against soft pastel mountain horizons — captured in pure natural light by RedArt Fotos."
+                data-cat="Pinned Slideshow · 5 Frames"
+                data-desc="A walk on the beach soothes the soul — sunlit coastal portraits in crisp white attire against soft pastel horizons, captured by RedArt Fotos."
               >
-                <div class="gallery-media-box">
-                  <img src="images/coastal-walk.webp" alt="Couple walking on golden-hour beach by RedArt Fotos" loading="eager" />
+                <div class="gallery-media-box slide-stack" data-cycle="3800">
+                  <img src="images/coastal-walk.webp" alt="Couple embracing on golden-hour beach" class="active" loading="eager" />
+                  <img src="images/beach-surf.webp" alt="Woman walking through shallow surf in white dress" loading="lazy" />
+                  <img src="images/shoreline-grace.webp" alt="Woman raising arms along sandy shoreline" loading="lazy" />
+                  <img src="images/coastal-embrace.webp" alt="Warm backlit couple hug on the beach" loading="lazy" />
+                  <img src="images/beach-candid.webp" alt="Candid shoreline couple frame" loading="lazy" />
+                  <span class="slide-badge">Slideshow · 05</span>
                 </div>
                 <div class="gallery-caption">
                   <span class="u-link">Coastal Light</span>
-                  <span class="sub">Couples</span>
+                  <span class="sub">Pinned</span>
                 </div>
               </button>
 
               <button
                 type="button"
                 class="gallery-card"
-                data-img="images/rain-intimate.webp"
+                data-slides="images/rain-intimate.webp,images/rain-kiss.webp"
                 data-title="In the Rain"
                 data-cat="Wedding · Fort St. John"
-                data-desc="Intimate rain-soaked portrait balancing moody cinema contrast with authentic human stillness."
+                data-desc="In the rain, allow me to feel your love — intimate rain-soaked wedding frames balancing moody contrast with genuine stillness."
               >
                 <div class="gallery-media-box">
-                  <img src="images/rain-intimate.webp" alt="Intimate couple portrait in the rain by RedArt Fotos" loading="lazy" />
+                  <img src="images/rain-intimate.webp" alt="Intimate couple portrait in the rain" loading="lazy" />
                 </div>
                 <div class="gallery-caption">
                   <span class="u-link">In the Rain</span>
@@ -1219,50 +1285,50 @@
               <button
                 type="button"
                 class="gallery-card"
-                data-img="images/toad-river-portrait.webp"
-                data-title="Toad River Stillness"
-                data-cat="Editorial Portrait · British Columbia"
-                data-desc="Framed gently by pine needles along Toad River, blending muted mountain greens with luminous natural skin tones."
+                data-slides="images/bridal-portrait.jpg"
+                data-title="Bridal Grace"
+                data-cat="Wedding · Bridal Portrait"
+                data-desc="Soft sunlit bridal portrait capturing quiet anticipation, luminous skin tones, and timeless wedding detail."
               >
                 <div class="gallery-media-box">
-                  <img src="images/toad-river-portrait.webp" alt="Natural light portrait at Toad River British Columbia by RedArt Fotos" loading="eager" />
+                  <img src="images/bridal-portrait.jpg" alt="Close-up bridal portrait adjusting earring" loading="eager" />
                 </div>
                 <div class="gallery-caption">
-                  <span class="u-link">Toad River</span>
-                  <span class="sub">Portrait</span>
+                  <span class="u-link">Bridal Grace</span>
+                  <span class="sub">Wedding</span>
                 </div>
               </button>
 
               <button
                 type="button"
                 class="gallery-card"
-                data-img="images/coastal-embrace.webp"
-                data-title="Sunlit Embrace"
-                data-cat="Couples · Daylight Series"
-                data-desc="Warm backlit closeness along the shoreline, finished with clean filmic highlights."
+                data-slides="images/blue-archway.webp,images/blue-embrace.webp,images/blue-steps.webp,images/blue-door.webp,images/blue-gate.webp"
+                data-title="White Archway"
+                data-cat="Pinned Slideshow · Architectural"
+                data-desc="Framed inside a sunlit whitewashed archway overlooking the sea — minimalist symmetry and calm coastal light."
               >
                 <div class="gallery-media-box">
-                  <img src="images/coastal-embrace.webp" alt="Backlit couple embracing on the beach by RedArt Fotos" loading="lazy" />
+                  <img src="images/blue-archway.webp" alt="Couple framed by white archway overlooking sea" loading="lazy" />
                 </div>
                 <div class="gallery-caption">
-                  <span class="u-link">Sunlit Embrace</span>
-                  <span class="sub">Couples</span>
+                  <span class="u-link">White Archway</span>
+                  <span class="sub">Editorial</span>
                 </div>
               </button>
             </div>
 
-            <!-- Column 3 (center, mid-staggered) -->
+            <!-- Column 3 (center) -->
             <div class="parallax-col col-3" data-speed="0.02">
               <button
                 type="button"
                 class="gallery-card"
-                data-img="images/rain-kiss.webp"
+                data-slides="images/rain-kiss.webp,images/rain-intimate.webp"
                 data-title="As It Rains, Kiss Me"
                 data-cat="Wedding Cinema · Fort St. John"
                 data-desc="Dramatic rain-lit wedding frame styled with Director of Photography precision and cool cinematic color grading."
               >
                 <div class="gallery-media-box">
-                  <img src="images/rain-kiss.webp" alt="Cinematic wedding kiss in the rain by RedArt Fotos" loading="eager" />
+                  <img src="images/rain-kiss.webp" alt="Cinematic wedding kiss in the rain" loading="eager" />
                 </div>
                 <div class="gallery-caption">
                   <span class="u-link">As It Rains</span>
@@ -1273,17 +1339,17 @@
               <button
                 type="button"
                 class="gallery-card"
-                data-img="images/toad-river-closeup.webp"
-                data-title="Natural Radiance"
-                data-cat="Portrait Study · British Columbia"
-                data-desc="Effortless expression and soft daylight depth along the mountain valleys of Northern BC."
+                data-slides="images/pinned-golden-couple.jpg"
+                data-title="Golden Hour Vows"
+                data-cat="Pinned Feature · Engagement"
+                data-desc="Romantic golden-hour engagement portrait framed against soft mountain bokeh and warm dusk light."
               >
                 <div class="gallery-media-box">
-                  <img src="images/toad-river-closeup.webp" alt="Close-up natural light portrait by RedArt Fotos" loading="lazy" />
+                  <img src="images/pinned-golden-couple.jpg" alt="Golden hour couple engagement portrait" loading="lazy" />
                 </div>
                 <div class="gallery-caption">
-                  <span class="u-link">Natural Radiance</span>
-                  <span class="sub">Portrait</span>
+                  <span class="u-link">Golden Hour Vows</span>
+                  <span class="sub">Pinned</span>
                 </div>
               </button>
             </div>
@@ -1293,34 +1359,39 @@
               <button
                 type="button"
                 class="gallery-card"
-                data-img="images/blue-door.webp"
+                data-slides="images/blue-door.webp,images/blue-embrace.webp,images/blue-archway.webp,images/blue-steps.webp,images/blue-gate.webp"
                 data-title="Blue Is Truth"
-                data-cat="Editorial · Commercial Styling"
-                data-desc="Bold architectural color contrast pairing crisp white wardrobe with a vivid cobalt doorway."
+                data-cat="Pinned Slideshow · 5 Frames"
+                data-desc="Blue is the closest color to truth — architectural cobalt doorways, whitewashed steps, and sunlit editorial frames."
               >
-                <div class="gallery-media-box">
-                  <img src="images/blue-door.webp" alt="Editorial couple portrait against blue door by RedArt Fotos" loading="eager" />
+                <div class="gallery-media-box slide-stack" data-cycle="4400">
+                  <img src="images/blue-door.webp" alt="Couple against vivid blue wooden door" class="active" loading="eager" />
+                  <img src="images/blue-embrace.webp" alt="Sunlit close-up embrace against white wall" loading="lazy" />
+                  <img src="images/blue-archway.webp" alt="Couple in white coastal archway" loading="lazy" />
+                  <img src="images/blue-steps.webp" alt="Couple beside blue gate 1523" loading="lazy" />
+                  <img src="images/blue-gate.webp" alt="Smiling couple beside white wall and blue gate" loading="lazy" />
+                  <span class="slide-badge">Slideshow · 05</span>
                 </div>
                 <div class="gallery-caption">
                   <span class="u-link">Blue Is Truth</span>
-                  <span class="sub">Editorial</span>
+                  <span class="sub">Pinned</span>
                 </div>
               </button>
 
               <button
                 type="button"
                 class="gallery-card"
-                data-img="images/toad-river-family.webp"
-                data-title="By the River"
-                data-cat="Family Story · Toad River, BC"
-                data-desc="Wide documentary storytelling framed by spruce trees, granite boulders, and moody Canadian skies."
+                data-slides="images/wedding-tuxedo.jpg"
+                data-title="Timeless Ceremony"
+                data-cat="Wedding · Couples Portrait"
+                data-desc="Classic editorial wedding portraiture — sharp tuxedo lines paired with delicate lace and soft architectural daylight."
               >
                 <div class="gallery-media-box">
-                  <img src="images/toad-river-family.webp" alt="Family portrait by Toad River boulders by RedArt Fotos" loading="lazy" />
+                  <img src="images/wedding-tuxedo.jpg" alt="Classic groom in tuxedo and bride in lace gown" loading="lazy" />
                 </div>
                 <div class="gallery-caption">
-                  <span class="u-link">By the River</span>
-                  <span class="sub">Family</span>
+                  <span class="u-link">Timeless Ceremony</span>
+                  <span class="sub">Wedding</span>
                 </div>
               </button>
             </div>
@@ -1330,33 +1401,33 @@
               <button
                 type="button"
                 class="gallery-card"
-                data-img="images/shoreline-grace.webp"
-                data-title="Shoreline Grace"
-                data-cat="Editorial Lifestyle"
-                data-desc="Unhurried movement along the water's edge — airy white fabric, bright mist, and quiet joy."
+                data-slides="images/pergola-emerald.jpg"
+                data-title="Sunlit Pergola"
+                data-cat="Editorial · Architectural Couple"
+                data-desc="Clean slatted light and shadow across a minimalist white pergola, contrasted with deep emerald wardrobe."
               >
                 <div class="gallery-media-box">
-                  <img src="images/shoreline-grace.webp" alt="Woman in white dress on sandy shoreline by RedArt Fotos" loading="eager" />
+                  <img src="images/pergola-emerald.jpg" alt="Couple under white slatted architectural pergola" loading="eager" />
                 </div>
                 <div class="gallery-caption">
-                  <span class="u-link">Shoreline Grace</span>
-                  <span class="sub">Lifestyle</span>
+                  <span class="u-link">Sunlit Pergola</span>
+                  <span class="sub">Editorial</span>
                 </div>
               </button>
 
               <button
                 type="button"
                 class="gallery-card"
-                data-img="images/forest-trail.webp"
-                data-title="Forest Trail Laughter"
-                data-cat="Candid Family · British Columbia"
-                data-desc="Unscripted laughter on a Northern BC trail — honest documentary warmth preserved without artifice."
+                data-slides="images/family-lawn.jpg"
+                data-title="Sunlit Family"
+                data-cat="Family · Daylight Portrait"
+                data-desc="Bright, airy outdoor family portrait bathed in soft open-shade light and effortless warmth."
               >
                 <div class="gallery-media-box">
-                  <img src="images/forest-trail.webp" alt="Candid family moment on British Columbia forest trail by RedArt Fotos" loading="lazy" />
+                  <img src="images/family-lawn.jpg" alt="Smiling family of four on sunlit green lawn" loading="lazy" />
                 </div>
                 <div class="gallery-caption">
-                  <span class="u-link">Forest Trail</span>
+                  <span class="u-link">Sunlit Family</span>
                   <span class="sub">Family</span>
                 </div>
               </button>
@@ -1373,161 +1444,183 @@
         </p>
       </section>
 
-      <!-- Selected Stories 3-Column Masonry Grid -->
+      <!-- Selected Stories 3-Column Editorial Grid -->
       <section class="stories-section" id="stories">
         <div class="stories-head">
           <h2 class="stories-title">Stories</h2>
           <div class="filter-bar" role="tablist" aria-label="Filter stories">
             <button type="button" class="filter-chip active" data-filter="all">All</button>
             <button type="button" class="filter-chip" data-filter="wedding">Weddings</button>
+            <button type="button" class="filter-chip" data-filter="editorial">Editorial &amp; Slideshows</button>
             <button type="button" class="filter-chip" data-filter="portrait">Portraits</button>
-            <button type="button" class="filter-chip" data-filter="family">Family &amp; Editorial</button>
+            <button type="button" class="filter-chip" data-filter="family">Family</button>
           </div>
         </div>
 
         <div class="stories-masonry" id="storiesGrid">
+          <!-- Pinned Slideshow 1 -->
           <button
             type="button"
             class="story-item"
-            data-cat="family"
-            data-img="images/toad-river-family.webp"
-            data-title="Toad River — Mountain Family"
-            data-meta="British Columbia · Documentary Family"
-            data-desc="An unhurried afternoon along Toad River, where wide mountain scale meets intimate family connection."
+            data-cat="editorial"
+            data-slides="images/coastal-walk.webp,images/beach-surf.webp,images/shoreline-grace.webp,images/coastal-embrace.webp,images/beach-candid.webp"
+            data-title="A Walk on the Beach Soothes the Soul"
+            data-meta="Pinned Slideshow · 5 Frames"
+            data-desc="Airy coastal storytelling bathed in late-afternoon sun and pastel mountain horizons. Click Next to browse all 5 frames in this pinned series."
           >
-            <div class="story-media-wrap">
-              <img src="images/toad-river-family.webp" alt="Toad River family story by RedArt Fotos" loading="lazy" />
+            <div class="story-media-wrap is-slideshow slide-stack" data-cycle="4000">
+              <img src="images/coastal-walk.webp" alt="Couple on beach" class="active" loading="lazy" />
+              <img src="images/beach-surf.webp" alt="Woman walking in surf" loading="lazy" />
+              <img src="images/shoreline-grace.webp" alt="Shoreline white dress" loading="lazy" />
+              <img src="images/coastal-embrace.webp" alt="Close-up beach embrace" loading="lazy" />
+              <img src="images/beach-candid.webp" alt="Candid coastal frame" loading="lazy" />
+              <span class="slide-badge">Slideshow · 05</span>
             </div>
-            <div class="story-label"><span class="u-link">Toad River — Mountain Family</span></div>
-            <div class="story-meta">British Columbia · Family</div>
+            <div class="story-label"><span class="u-link">A Walk on the Beach Soothes the Soul</span></div>
+            <div class="story-meta">Pinned Slideshow · Coastal Series</div>
           </button>
 
+          <!-- Rain Wedding -->
           <button
             type="button"
             class="story-item"
             data-cat="wedding"
-            data-img="images/rain-kiss.webp"
+            data-slides="images/rain-kiss.webp,images/rain-intimate.webp"
             data-title="As It Rains, Kiss Me"
-            data-meta="Fort St. John · Wedding Cinema"
-            data-desc="Captured through real rainfall with cinema-grade lighting — turning unpredictable weather into an unforgettable frame."
+            data-meta="Fort St. John · Wedding Series (2 Frames)"
+            data-desc="Captured through real rainfall with cinema-grade lighting — turning unpredictable weather into an unforgettable editorial frame."
           >
-            <div class="story-media-wrap">
-              <img src="images/rain-kiss.webp" alt="Couple kissing in the rain by RedArt Fotos" loading="lazy" />
+            <div class="story-media-wrap is-slideshow slide-stack" data-cycle="4800">
+              <img src="images/rain-kiss.webp" alt="Couple kissing in the rain" class="active" loading="lazy" />
+              <img src="images/rain-intimate.webp" alt="Close-up rain couple" loading="lazy" />
+              <span class="slide-badge">Series · 02</span>
             </div>
             <div class="story-label"><span class="u-link">As It Rains, Kiss Me</span></div>
             <div class="story-meta">Fort St. John · Wedding</div>
           </button>
 
+          <!-- Pinned Slideshow 2 -->
+          <button
+            type="button"
+            class="story-item"
+            data-cat="editorial"
+            data-slides="images/blue-door.webp,images/blue-embrace.webp,images/blue-archway.webp,images/blue-steps.webp,images/blue-gate.webp"
+            data-title="Blue Is the Closest Color to Truth"
+            data-meta="Pinned Slideshow · 5 Frames"
+            data-desc="Minimalist coastal architecture anchored by electric cobalt doors, sunlit whitewashed walls, and effortless couple chemistry."
+          >
+            <div class="story-media-wrap is-slideshow slide-stack" data-cycle="4300">
+              <img src="images/blue-door.webp" alt="Blue wooden door editorial" class="active" loading="lazy" />
+              <img src="images/blue-embrace.webp" alt="Sunlit whitewall embrace" loading="lazy" />
+              <img src="images/blue-archway.webp" alt="White coastal archway" loading="lazy" />
+              <img src="images/blue-steps.webp" alt="Cobalt gate 1523 portrait" loading="lazy" />
+              <img src="images/blue-gate.webp" alt="Smiling couple by blue gate" loading="lazy" />
+              <span class="slide-badge">Slideshow · 05</span>
+            </div>
+            <div class="story-label"><span class="u-link">Blue Is the Closest Color to Truth</span></div>
+            <div class="story-meta">Pinned Slideshow · Editorial</div>
+          </button>
+
+          <!-- Bridal Portrait -->
           <button
             type="button"
             class="story-item"
             data-cat="portrait"
-            data-img="images/toad-river-portrait.webp"
-            data-title="Pine &amp; Quiet Light"
-            data-meta="Toad River, BC · Editorial Portrait"
-            data-desc="Soft natural daylight through evergreen branches, preserving true skin texture and calm pastel mountain tones."
+            data-slides="images/bridal-portrait.jpg"
+            data-title="Bridal Grace — Getting Ready"
+            data-meta="Wedding · Bridal Portrait"
+            data-desc="Warm natural light and delicate bridal details captured in quiet, unhurried stillness."
           >
             <div class="story-media-wrap">
-              <img src="images/toad-river-portrait.webp" alt="Natural portrait framed by pine branches by RedArt Fotos" loading="lazy" />
+              <img src="images/bridal-portrait.jpg" alt="Smiling bride adjusting pearl earring" loading="lazy" />
             </div>
-            <div class="story-label"><span class="u-link">Pine &amp; Quiet Light</span></div>
-            <div class="story-meta">Toad River · Portrait</div>
+            <div class="story-label"><span class="u-link">Bridal Grace — Getting Ready</span></div>
+            <div class="story-meta">Wedding · Bridal Portrait</div>
           </button>
 
+          <!-- Classic Wedding -->
           <button
             type="button"
             class="story-item"
-            data-cat="family"
-            data-img="images/blue-door.webp"
-            data-title="Blue Is the Closest Color to Truth"
-            data-meta="Editorial · Couples Study"
-            data-desc="Minimalist composition anchored by architectural cobalt blue and clean, sunlit styling."
+            data-cat="wedding"
+            data-slides="images/wedding-tuxedo.jpg"
+            data-title="Timeless Ceremony"
+            data-meta="Wedding · Couples Portrait"
+            data-desc="Refined wedding portraiture pairing classic black-tie tailoring with soft pastel daylight."
           >
             <div class="story-media-wrap">
-              <img src="images/blue-door.webp" alt="Couple editorial portrait by blue wooden door" loading="lazy" />
+              <img src="images/wedding-tuxedo.jpg" alt="Classic bride and groom portrait" loading="lazy" />
             </div>
-            <div class="story-label"><span class="u-link">Blue Is the Closest Color to Truth</span></div>
+            <div class="story-label"><span class="u-link">Timeless Ceremony</span></div>
+            <div class="story-meta">Wedding · Couples</div>
+          </button>
+
+          <!-- Pinned #3 Engagement -->
+          <button
+            type="button"
+            class="story-item"
+            data-cat="wedding"
+            data-slides="images/pinned-golden-couple.jpg"
+            data-title="Golden Hour Vows"
+            data-meta="Pinned Feature · Engagement"
+            data-desc="Warm mountain dusk light and tender movement — one of RedArt Fotos' signature pinned stories."
+          >
+            <div class="story-media-wrap">
+              <img src="images/pinned-golden-couple.jpg" alt="Golden hour couple holding hands" loading="lazy" />
+            </div>
+            <div class="story-label"><span class="u-link">Golden Hour Vows</span></div>
+            <div class="story-meta">Pinned · Engagement</div>
+          </button>
+
+          <!-- Pergola Editorial -->
+          <button
+            type="button"
+            class="story-item"
+            data-cat="editorial"
+            data-slides="images/pergola-emerald.jpg"
+            data-title="Architectural Light — Sunlit Pergola"
+            data-meta="Editorial · Fashion & Couples"
+            data-desc="Geometric daylight lines across white architectural beams framing timeless emerald elegance."
+          >
+            <div class="story-media-wrap">
+              <img src="images/pergola-emerald.jpg" alt="Couple under white slatted pergola" loading="lazy" />
+            </div>
+            <div class="story-label"><span class="u-link">Architectural Light — Sunlit Pergola</span></div>
             <div class="story-meta">Editorial · Couples</div>
           </button>
 
-          <button
-            type="button"
-            class="story-item"
-            data-cat="family"
-            data-img="images/forest-trail.webp"
-            data-title="Candid Trail Afternoon"
-            data-meta="British Columbia · Lifestyle"
-            data-desc="Real laughter on a quiet forest road — timeless documentary frames made to outlast trends."
-          >
-            <div class="story-media-wrap">
-              <img src="images/forest-trail.webp" alt="Candid family laughter on forest trail" loading="lazy" />
-            </div>
-            <div class="story-label"><span class="u-link">Candid Trail Afternoon</span></div>
-            <div class="story-meta">British Columbia · Lifestyle</div>
-          </button>
-
-          <button
-            type="button"
-            class="story-item"
-            data-cat="wedding"
-            data-img="images/coastal-walk.webp"
-            data-title="A Walk on the Beach Soothes the Soul"
-            data-meta="Coastal Series · Golden Hour"
-            data-desc="Airy coastal portraits bathed in soft late-afternoon sun and pastel mountain light."
-          >
-            <div class="story-media-wrap">
-              <img src="images/coastal-walk.webp" alt="Couple on sunlit sandy beach by RedArt Fotos" loading="lazy" />
-            </div>
-            <div class="story-label"><span class="u-link">A Walk on the Beach Soothes the Soul</span></div>
-            <div class="story-meta">Coastal Series · Wedding</div>
-          </button>
-
+          <!-- Editorial Portrait -->
           <button
             type="button"
             class="story-item"
             data-cat="portrait"
-            data-img="images/toad-river-closeup.webp"
-            data-title="Effortless Grace — Portrait Study"
-            data-meta="British Columbia · Natural Light"
-            data-desc="Close-up natural-light portrait graded with subtle warmth and clean, unforced skin tones."
+            data-slides="images/editorial-portrait.jpg"
+            data-title="Quiet Gaze — Portrait Study"
+            data-meta="Editorial · Natural Light"
+            data-desc="Clean, unretouched natural-light portraiture emphasizing honest expression and subtle filmic tone."
           >
             <div class="story-media-wrap">
-              <img src="images/toad-river-closeup.webp" alt="Warm smiling close-up portrait by RedArt Fotos" loading="lazy" />
+              <img src="images/editorial-portrait.jpg" alt="Editorial close-up portrait" loading="lazy" />
             </div>
-            <div class="story-label"><span class="u-link">Effortless Grace — Portrait Study</span></div>
-            <div class="story-meta">Toad River · Portrait</div>
+            <div class="story-label"><span class="u-link">Quiet Gaze — Portrait Study</span></div>
+            <div class="story-meta">Editorial · Portrait</div>
           </button>
 
+          <!-- Sunlit Family -->
           <button
             type="button"
             class="story-item"
-            data-cat="wedding"
-            data-img="images/shoreline-grace.webp"
-            data-title="Wind &amp; Water — Shoreline Study"
-            data-meta="Coastal Series · Couples"
-            data-desc="Delicate movement and sunlit openness along the tide line."
+            data-cat="family"
+            data-slides="images/family-lawn.jpg"
+            data-title="Sunlit Afternoon — Family Portrait"
+            data-meta="Lifestyle · Outdoor Family"
+            data-desc="Luminous open-air family portraiture preserving joyful warmth in bright, clean daylight."
           >
             <div class="story-media-wrap">
-              <img src="images/shoreline-grace.webp" alt="Woman raising arms on sunlit shoreline by RedArt Fotos" loading="lazy" />
+              <img src="images/family-lawn.jpg" alt="Smiling family of four on sunlit lawn" loading="lazy" />
             </div>
-            <div class="story-label"><span class="u-link">Wind &amp; Water — Shoreline Study</span></div>
-            <div class="story-meta">Coastal Series · Editorial</div>
-          </button>
-
-          <button
-            type="button"
-            class="story-item"
-            data-cat="wedding"
-            data-img="images/rain-intimate.webp"
-            data-title="Allow Me to Feel Your Love"
-            data-meta="Fort St. John · Engagement"
-            data-desc="Quiet intimacy framed through crisp falling rain — dramatic, tender, and unmistakable."
-          >
-            <div class="story-media-wrap">
-              <img src="images/rain-intimate.webp" alt="Close-up rain engagement portrait by RedArt Fotos" loading="lazy" />
-            </div>
-            <div class="story-label"><span class="u-link">Allow Me to Feel Your Love</span></div>
-            <div class="story-meta">Fort St. John · Wedding</div>
+            <div class="story-label"><span class="u-link">Sunlit Afternoon — Family Portrait</span></div>
+            <div class="story-meta">Lifestyle · Family</div>
           </button>
         </div>
 
@@ -1613,10 +1706,10 @@
             <h4>Work</h4>
             <ul>
               <li><a href="#stories" class="u-link" data-footer-filter="wedding">Weddings</a></li>
+              <li><a href="#stories" class="u-link" data-footer-filter="editorial">Editorial &amp; Slideshows</a></li>
               <li><a href="#stories" class="u-link" data-footer-filter="portrait">Portraits</a></li>
-              <li><a href="#stories" class="u-link" data-footer-filter="family">Family &amp; Editorial</a></li>
+              <li><a href="#stories" class="u-link" data-footer-filter="family">Family</a></li>
               <li><a href="#services" class="u-link">Commercial + DoP</a></li>
-              <li><a href="#showcase" class="u-link">Showcase</a></li>
             </ul>
           </div>
 
@@ -1665,12 +1758,21 @@
       </div>
     </footer>
 
-    <!-- Lightbox Modal -->
+    <!-- Interactive Slideshow Lightbox Modal -->
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
       <button type="button" class="lightbox-close" id="lightboxClose">Close ×</button>
       <div class="lightbox-inner">
-        <div class="lightbox-img-box">
-          <img id="lbImg" src="" alt="" />
+        <div class="lightbox-stage">
+          <div class="lightbox-img-box">
+            <img id="lbImg" src="" alt="" />
+          </div>
+          <div class="lightbox-nav hidden" id="lbNav">
+            <span id="lbCounter">01 / 05</span>
+            <div class="lb-nav-btns">
+              <button type="button" class="lb-nav-btn" id="lbPrev">← Prev</button>
+              <button type="button" class="lb-nav-btn" id="lbNext">Next →</button>
+            </div>
+          </div>
         </div>
         <div class="lightbox-info">
           <div class="lb-cat" id="lbCat"></div>
@@ -1715,7 +1817,7 @@
           </div>
           <div class="field">
             <label for="inqDate">Date &amp; Location</label>
-            <input id="inqDate" name="date" type="text" placeholder="e.g. Autumn 2026 · British Columbia" />
+            <input id="inqDate" name="date" type="text" placeholder="e.g. Autumn 2026 · Canada" />
           </div>
           <div class="field">
             <label for="inqMessage">Project Notes</label>
@@ -1734,7 +1836,7 @@
     </aside>
 
     <script>
-      // Scroll-aware navbar center wordmark + gentle desktop column parallax
+      // Scroll-aware navbar center wordmark + gentle desktop parallax
       const navbar = document.getElementById("navbar");
       const parallaxCols = document.querySelectorAll(".parallax-col");
       const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1769,7 +1871,22 @@
         { passive: true }
       );
 
-      // Portfolio Index Overlay (+ Portfolio)
+      // Auto-cycling editorial slideshows (vivmgmt cycling rhythm)
+      if (!prefersReduced) {
+        document.querySelectorAll(".slide-stack[data-cycle]").forEach((stack) => {
+          const imgs = stack.querySelectorAll("img");
+          if (imgs.length < 2) return;
+          let idx = 0;
+          const delay = parseInt(stack.dataset.cycle || "4000", 10);
+          setInterval(() => {
+            imgs[idx].classList.remove("active");
+            idx = (idx + 1) % imgs.length;
+            imgs[idx].classList.add("active");
+          }, delay);
+        });
+      }
+
+      // Portfolio Index Overlay
       const indexOverlay = document.getElementById("indexOverlay");
       const openIndex = document.getElementById("openIndex");
       const closeIndex = document.getElementById("closeIndex");
@@ -1793,8 +1910,6 @@
           if (btn.dataset.jumpFilter) {
             applyStoryFilter(btn.dataset.jumpFilter);
             document.getElementById("stories").scrollIntoView({ behavior: "smooth" });
-          } else if (btn.dataset.jumpSection) {
-            document.querySelector(btn.dataset.jumpSection)?.scrollIntoView({ behavior: "smooth" });
           }
         });
       });
@@ -1830,25 +1945,45 @@
       filterChips.forEach((chip) => {
         chip.addEventListener("click", () => applyStoryFilter(chip.dataset.filter));
       });
-
       document.querySelectorAll("[data-footer-filter]").forEach((link) => {
         link.addEventListener("click", () => applyStoryFilter(link.dataset.footerFilter));
       });
 
-      // Lightbox
+      // Interactive Multi-Slide Lightbox
       const lightbox = document.getElementById("lightbox");
       const lbImg = document.getElementById("lbImg");
       const lbCat = document.getElementById("lbCat");
       const lbTitle = document.getElementById("lbTitle");
       const lbDesc = document.getElementById("lbDesc");
+      const lbNav = document.getElementById("lbNav");
+      const lbCounter = document.getElementById("lbCounter");
+      const lbPrev = document.getElementById("lbPrev");
+      const lbNext = document.getElementById("lbNext");
       const lightboxClose = document.getElementById("lightboxClose");
 
+      let currentSlides = [];
+      let currentSlideIdx = 0;
+
+      function renderSlide() {
+        lbImg.src = currentSlides[currentSlideIdx];
+        if (currentSlides.length > 1) {
+          lbNav.classList.remove("hidden");
+          const cur = String(currentSlideIdx + 1).padStart(2, "0");
+          const tot = String(currentSlides.length).padStart(2, "0");
+          lbCounter.textContent = `${cur} / ${tot}`;
+        } else {
+          lbNav.classList.add("hidden");
+        }
+      }
+
       function openLightbox(data) {
-        lbImg.src = data.img;
+        currentSlides = data.slides.filter(Boolean);
+        currentSlideIdx = 0;
         lbImg.alt = data.title;
         lbCat.textContent = data.cat;
         lbTitle.textContent = data.title;
         lbDesc.textContent = data.desc;
+        renderSlide();
         lightbox.classList.add("open");
         lightbox.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
@@ -1860,11 +1995,22 @@
         document.body.style.overflow = "";
       }
 
+      lbPrev.addEventListener("click", () => {
+        currentSlideIdx = (currentSlideIdx - 1 + currentSlides.length) % currentSlides.length;
+        renderSlide();
+      });
+
+      lbNext.addEventListener("click", () => {
+        currentSlideIdx = (currentSlideIdx + 1) % currentSlides.length;
+        renderSlide();
+      });
+
       document.querySelectorAll(".gallery-card, .story-item").forEach((el) => {
         el.addEventListener("click", () => {
+          const slides = (el.dataset.slides || "").split(",").map((s) => s.trim());
           openLightbox({
-            img: el.dataset.img,
-            title: el.dataset.title,
+            slides,
+            title: el.dataset.title || "",
             cat: el.dataset.meta || el.dataset.cat || "RedArt Fotos",
             desc: el.dataset.desc || ""
           });
@@ -1910,6 +2056,9 @@
           setIndexOpen(false);
           closeLightbox();
           setDrawerOpen(false);
+        } else if (lightbox.classList.contains("open") && currentSlides.length > 1) {
+          if (e.key === "ArrowRight") lbNext.click();
+          if (e.key === "ArrowLeft") lbPrev.click();
         }
       });
 
