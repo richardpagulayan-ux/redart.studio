@@ -22,6 +22,7 @@
         --btn-bg: #ebebeb;
         --placeholder: #e8e8e8;
         --footer-bg: #e9e9e9;
+        --soft-panel: #f7f7f7;
         --line: rgba(0, 0, 0, 0.12);
         --space-xs: clamp(5px, 0.7vw, 10px);
         --space-s: clamp(10px, 1.4vw, 20px);
@@ -84,7 +85,6 @@
         font-weight: 400;
       }
 
-      /* Directional underline sweep */
       .u-link {
         position: relative;
         display: inline-block;
@@ -130,7 +130,7 @@
         content: "";
         position: absolute;
         inset: 0;
-        background: linear-gradient(to bottom, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 100%);
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0) 100%);
         opacity: 0;
         transition: opacity 0.4s var(--ease);
         pointer-events: none;
@@ -436,7 +436,6 @@
         transition: transform 0.8s var(--ease), opacity 0.65s ease;
       }
 
-      /* Auto-cycling Slideshow Stack inside editorial cards */
       .slide-stack img {
         position: absolute;
         inset: 0;
@@ -458,7 +457,7 @@
         right: 10px;
         bottom: 10px;
         z-index: 3;
-        background: rgba(255, 255, 255, 0.88);
+        background: rgba(255, 255, 255, 0.9);
         color: var(--ink);
         padding: 4px 8px;
         font-size: 11px;
@@ -639,6 +638,154 @@
       .c-btn:hover {
         background: var(--ink);
         color: var(--bg);
+      }
+
+      .c-btn.dark {
+        background: var(--ink);
+        color: var(--bg);
+      }
+
+      .c-btn.dark:hover {
+        background: #2b2b2b;
+      }
+
+      /* Wedding Rates & Packages Section (Minimalist Editorial) */
+      .rates-section {
+        margin-top: clamp(96px, 16vh, 180px);
+        padding: 0 14px;
+      }
+
+      .rates-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: var(--space-m);
+      }
+
+      .rates-note {
+        font-size: 14px;
+        color: var(--muted);
+        max-width: 380px;
+        padding-bottom: 8px;
+      }
+
+      .rates-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 10px;
+        align-items: stretch;
+      }
+
+      .rate-card {
+        border-top: 1px solid var(--ink);
+        background: var(--soft-panel);
+        padding: 28px 24px 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 28px;
+      }
+
+      .rate-kicker {
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 10px;
+      }
+
+      .rate-card h3 {
+        font-family: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(32px, 3vw, 44px);
+        font-weight: 400;
+        line-height: 1;
+        margin-bottom: 12px;
+      }
+
+      .rate-price {
+        font-family: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(34px, 3.4vw, 50px);
+        line-height: 1;
+        margin-bottom: 6px;
+      }
+
+      .rate-price span {
+        font-family: "Inter", sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--muted);
+        letter-spacing: 0.04em;
+        margin-left: 6px;
+      }
+
+      .rate-sub {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 22px;
+      }
+
+      .rate-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        border-top: 1px solid var(--line);
+        padding-top: 18px;
+        font-size: 14px;
+        color: #222;
+      }
+
+      .rate-list li {
+        display: flex;
+        gap: 10px;
+      }
+
+      .rate-list li::before {
+        content: "+";
+        color: var(--muted);
+      }
+
+      .keepsake-card {
+        border-top: 1px solid var(--line);
+        background: var(--bg);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .keepsake-img-wrap {
+        width: 100%;
+        flex: 1;
+        min-height: 260px;
+        background: var(--placeholder);
+        overflow: hidden;
+      }
+
+      .keepsake-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .keepsake-body {
+        padding: 20px 0 0;
+      }
+
+      .keepsake-body h4 {
+        font-family: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+        font-size: 28px;
+        font-weight: 400;
+        line-height: 1.05;
+        margin-bottom: 8px;
+      }
+
+      .keepsake-body p {
+        font-size: 14px;
+        color: var(--muted);
+        margin-bottom: 16px;
       }
 
       /* Services & About Editorial Band */
@@ -822,10 +969,6 @@
         align-items: center;
       }
 
-      .lightbox-stage {
-        position: relative;
-      }
-
       .lightbox-img-box {
         background: var(--placeholder);
         max-height: 78vh;
@@ -907,7 +1050,7 @@
         color: var(--bg);
       }
 
-      /* Slide-Over Inquiry Drawer */
+      /* Slide-Over Inquiry + CAD Quotation Calculator Drawer */
       .drawer-backdrop {
         position: fixed;
         inset: 0;
@@ -928,10 +1071,10 @@
         top: 0;
         right: 0;
         bottom: 0;
-        width: min(520px, 100vw);
+        width: min(560px, 100vw);
         background: var(--bg);
         z-index: 660;
-        padding: 24px 28px 36px;
+        padding: 22px 26px 32px;
         transform: translateX(100%);
         transition: transform 0.45s var(--ease);
         display: flex;
@@ -948,7 +1091,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding-bottom: 18px;
+        padding-bottom: 16px;
         border-bottom: 1px solid var(--line);
         font-size: 14px;
         font-weight: 500;
@@ -956,62 +1099,191 @@
 
       .drawer-title {
         font-family: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
-        font-size: clamp(34px, 4vw, 52px);
+        font-size: clamp(32px, 3.8vw, 48px);
         line-height: 1;
-        margin: 24px 0 12px;
+        margin: 20px 0 8px;
       }
 
       .drawer-sub {
-        font-size: 14px;
+        font-size: 13px;
         color: var(--muted);
-        margin-bottom: 24px;
+        margin-bottom: 20px;
       }
 
-      .form-stack {
+      /* Quotation Calculator Controls */
+      .quote-box {
+        background: var(--soft-panel);
+        border: 1px solid var(--line);
+        padding: 16px;
+        margin-bottom: 20px;
+      }
+
+      .quote-box-label {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 12px;
+      }
+
+      .pkg-option {
         display: flex;
-        flex-direction: column;
-        gap: 18px;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 11px 0;
+        border-top: 1px solid var(--line);
+        cursor: pointer;
       }
 
-      .field label {
-        display: block;
+      .pkg-option:first-of-type {
+        border-top: none;
+        padding-top: 2px;
+      }
+
+      .pkg-left {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .pkg-left input[type="checkbox"] {
+        margin-top: 3px;
+        width: 16px;
+        height: 16px;
+        accent-color: #000000;
+        cursor: pointer;
+      }
+
+      .pkg-name {
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.3;
+      }
+
+      .pkg-detail {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      .pkg-price {
+        font-size: 14px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      .stepper-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 11px 0 4px;
+        border-top: 1px solid var(--line);
+      }
+
+      .stepper-ctrl {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid var(--line);
+        background: var(--bg);
+      }
+
+      .stepper-ctrl button {
+        width: 28px;
+        height: 28px;
+        font-size: 15px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .stepper-ctrl button:hover {
+        background: var(--ink);
+        color: var(--bg);
+      }
+
+      .stepper-ctrl span {
+        min-width: 44px;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .quote-total-bar {
+        margin-top: 14px;
+        padding-top: 14px;
+        border-top: 1px solid var(--ink);
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .quote-total-bar small {
         font-size: 12px;
         font-weight: 500;
         text-transform: uppercase;
         letter-spacing: 0.06em;
         color: var(--muted);
-        margin-bottom: 6px;
+      }
+
+      .quote-total-amount {
+        font-family: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
+        font-size: 34px;
+        line-height: 1;
+      }
+
+      .form-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .form-row-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .field label {
+        display: block;
+        font-size: 11px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        margin-bottom: 5px;
       }
 
       .field input,
-      .field select,
       .field textarea {
         width: 100%;
-        padding: 10px 0;
+        padding: 9px 0;
         border: none;
         border-bottom: 1px solid rgba(0, 0, 0, 0.22);
         background: transparent;
         font-family: inherit;
-        font-size: 15px;
+        font-size: 14px;
         color: var(--ink);
         outline: none;
         border-radius: 0;
       }
 
       .field input:focus,
-      .field select:focus,
       .field textarea:focus {
         border-bottom-color: var(--ink);
       }
 
       .field textarea {
-        min-height: 84px;
+        min-height: 68px;
         resize: vertical;
       }
 
       .drawer-direct {
-        margin-top: 28px;
-        padding-top: 16px;
+        margin-top: 22px;
+        padding-top: 14px;
         border-top: 1px solid var(--line);
         display: flex;
         justify-content: space-between;
@@ -1093,11 +1365,13 @@
         .stories-masonry {
           columns: 1;
         }
+        .rates-grid,
         .studio-intro,
         .services-row,
         .footer-top,
         .index-grid,
-        .lightbox-inner {
+        .lightbox-inner,
+        .form-row-2 {
           grid-template-columns: 1fr;
         }
         .index-preview {
@@ -1137,8 +1411,8 @@
       <div class="nav-right-group">
         <nav class="nav-slash-list" aria-label="Primary navigation">
           <a href="#stories" class="u-link">Stories</a>
+          <a href="#rates" class="u-link">Rates</a>
           <a href="#about" class="u-link">About</a>
-          <a href="#services" class="u-link">Services</a>
         </nav>
 
         <button type="button" class="mobile-burger" id="mobileBurger" aria-label="Menu">
@@ -1161,10 +1435,10 @@
     <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
       <div class="mobile-menu-links">
         <a href="#showcase" class="mobile-nav-link">Portfolio</a>
-        <a href="#stories" class="mobile-nav-link">Selected Stories</a>
+        <a href="#stories" class="mobile-nav-link">Stories</a>
+        <a href="#rates" class="mobile-nav-link">Wedding Rates</a>
         <a href="#about" class="mobile-nav-link">About Studio</a>
-        <a href="#services" class="mobile-nav-link">Services</a>
-        <button type="button" id="mobileInquire">Inquire</button>
+        <button type="button" id="mobileInquire">Quotation &amp; Inquire</button>
       </div>
       <div style="font-size: 14px; font-weight: 500; display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 16px;">
         <a href="https://www.instagram.com/redartfotos/" target="_blank" rel="noopener noreferrer">@redartfotos</a>
@@ -1182,18 +1456,18 @@
       <div class="index-grid">
         <ul class="index-list">
           <li>
-            <button type="button" data-jump-filter="all" data-preview="images/coastal-walk.webp">
+            <button type="button" data-jump-filter="all" data-preview="images/mountain-1.jpg">
               All <em>Selected Work</em>
             </button>
           </li>
           <li>
-            <button type="button" data-jump-filter="wedding" data-preview="images/rain-kiss.webp">
-              Weddings <em>&amp; Couples</em>
+            <button type="button" data-jump-filter="wedding" data-preview="images/wedding-veil.jpg">
+              The Big Day <em>Weddings</em>
             </button>
           </li>
           <li>
-            <button type="button" data-jump-filter="portrait" data-preview="images/blue-embrace.webp">
-              Intimate <em>Portraits</em>
+            <button type="button" data-jump-filter="engagement" data-preview="images/tide-seagulls.webp">
+              Pre-Wedding <em>&amp; Engagement</em>
             </button>
           </li>
           <li>
@@ -1202,21 +1476,22 @@
             </button>
           </li>
           <li>
-            <button type="button" data-jump-section="#services" data-preview="images/beach-surf.webp">
-              Commercial <em>+ DoP</em>
+            <button type="button" data-jump-section="#rates" data-preview="images/usb-box.jpg">
+              Packages <em>&amp; CAD Rates</em>
             </button>
           </li>
         </ul>
 
         <div class="index-preview">
-          <img id="indexPreviewImg" src="images/coastal-walk.webp" alt="RedArt.studio preview" />
+          <img id="indexPreviewImg" src="images/mountain-1.jpg" alt="RedArt.studio preview" />
         </div>
       </div>
 
       <div class="index-bottom">
-        <span>RedArt.studio · RedArt Fotos by Richard</span>
+        <span>RedArt.studio · RedArt Fotos — Fine Art Photography</span>
         <div style="display: flex; gap: 20px;">
           <a href="https://www.instagram.com/redartfotos/" target="_blank" rel="noopener noreferrer" class="u-link">Instagram (@redartfotos)</a>
+          <a href="https://www.facebook.com/redartfotos" target="_blank" rel="noopener noreferrer" class="u-link">Facebook</a>
           <a href="mailto:richard.pagulayan@gmail.com" class="u-link">richard.pagulayan@gmail.com</a>
         </div>
       </div>
@@ -1235,7 +1510,7 @@
           </div>
         </div>
 
-        <!-- 5-Column Staggered Full-Bleed Showcase (with Pinned Slideshow Cycling) -->
+        <!-- 5-Column Staggered Full-Bleed Showcase (10 Unique HD Shoots, Zero Repetition) -->
         <div class="parallax-wrap">
           <div class="parallax-track" id="parallaxTrack">
             <!-- Column 1 -->
@@ -1243,39 +1518,38 @@
               <button
                 type="button"
                 class="gallery-card"
-                data-slides="images/coastal-walk.webp,images/beach-surf.webp,images/shoreline-grace.webp,images/coastal-embrace.webp,images/beach-candid.webp"
-                data-title="A Walk on the Beach"
-                data-cat="Pinned Slideshow · 5 Frames"
-                data-desc="A walk on the beach soothes the soul — sunlit coastal portraits in crisp white attire against soft pastel horizons, captured by RedArt Fotos."
+                data-slides="images/mountain-1.jpg,images/mountain-2.jpg,images/mountain-3.jpg,images/mountain-4.jpg"
+                data-title="Mountain Dusk"
+                data-cat="Pre-Wedding Slideshow · 4 Frames"
+                data-desc="Golden-hour mountain engagement bathed in soft horizon mist and warm dusk light — captured in full fine-art resolution by RedArt Fotos."
               >
-                <div class="gallery-media-box slide-stack" data-cycle="3800">
-                  <img src="images/coastal-walk.webp" alt="Couple embracing on golden-hour beach" class="active" loading="eager" />
-                  <img src="images/beach-surf.webp" alt="Woman walking through shallow surf in white dress" loading="lazy" />
-                  <img src="images/shoreline-grace.webp" alt="Woman raising arms along sandy shoreline" loading="lazy" />
-                  <img src="images/coastal-embrace.webp" alt="Warm backlit couple hug on the beach" loading="lazy" />
-                  <img src="images/beach-candid.webp" alt="Candid shoreline couple frame" loading="lazy" />
-                  <span class="slide-badge">Slideshow · 05</span>
+                <div class="gallery-media-box slide-stack" data-cycle="4100">
+                  <img src="images/mountain-1.jpg" alt="Couple embracing against golden hour mountain horizon" class="active" loading="eager" />
+                  <img src="images/mountain-2.jpg" alt="Smiling couple looking at each other on mountain ridge" loading="lazy" />
+                  <img src="images/mountain-3.jpg" alt="Couple laughing in warm mountain sunlight" loading="lazy" />
+                  <img src="images/mountain-4.jpg" alt="Natural portrait of bride-to-be on rocky mountain vista" loading="lazy" />
+                  <span class="slide-badge">Slideshow · 04</span>
                 </div>
                 <div class="gallery-caption">
-                  <span class="u-link">Coastal Light</span>
-                  <span class="sub">Pinned</span>
+                  <span class="u-link">Mountain Dusk</span>
+                  <span class="sub">Engagement</span>
                 </div>
               </button>
 
               <button
                 type="button"
                 class="gallery-card"
-                data-slides="images/rain-intimate.webp,images/rain-kiss.webp"
-                data-title="In the Rain"
-                data-cat="Wedding · Fort St. John"
-                data-desc="In the rain, allow me to feel your love — intimate rain-soaked wedding frames balancing moody contrast with genuine stillness."
+                data-slides="images/wedding-bouquet.jpg,images/wedding-veil.jpg,images/wedding-prep.jpg,images/wedding-party-bw.jpg,images/wedding-groomsmen-bw.jpg"
+                data-title="Morning Light"
+                data-cat="Wedding Preparation · 5 Frames"
+                data-desc="Bright, airy morning light capturing the calm moments before the aisle — delicate roses, soft silk, and honest emotion."
               >
                 <div class="gallery-media-box">
-                  <img src="images/rain-intimate.webp" alt="Intimate couple portrait in the rain" loading="lazy" />
+                  <img src="images/wedding-bouquet.jpg" alt="Bride in white silk robe holding peach rose bouquet" loading="lazy" />
                 </div>
                 <div class="gallery-caption">
-                  <span class="u-link">In the Rain</span>
-                  <span class="sub">Wedding</span>
+                  <span class="u-link">Morning Light</span>
+                  <span class="sub">Bridal Prep</span>
                 </div>
               </button>
             </div>
@@ -1285,39 +1559,44 @@
               <button
                 type="button"
                 class="gallery-card"
-                data-slides="images/blue-archway.webp,images/blue-embrace.webp,images/blue-steps.webp,images/blue-door.webp,images/blue-gate.webp"
-                data-title="White Archway"
-                data-cat="Pinned Slideshow · Architectural"
-                data-desc="Framed inside a sunlit whitewashed archway overlooking the sea — minimalist symmetry and calm coastal light."
+                data-slides="images/tide-seagulls.webp,images/tide-water.webp,images/tide-bw.webp,images/tide-palms.webp,images/tide-lift.webp"
+                data-title="By the Tide"
+                data-cat="Coastal Prenup Slideshow · 5 Frames"
+                data-desc="Barefoot laughter along the shoreline with seagulls in flight, mirror-like shallow water, and editorial black-and-white film frames."
               >
-                <div class="gallery-media-box">
-                  <img src="images/blue-archway.webp" alt="Couple framed by white archway overlooking sea" loading="eager" />
+                <div class="gallery-media-box slide-stack" data-cycle="3700">
+                  <img src="images/tide-seagulls.webp" alt="Couple running along shoreline with seagulls in flight" class="active" loading="eager" />
+                  <img src="images/tide-water.webp" alt="Couple standing in calm turquoise sea water" loading="lazy" />
+                  <img src="images/tide-bw.webp" alt="Editorial black and white grain portrait in shallow sea" loading="lazy" />
+                  <img src="images/tide-palms.webp" alt="Couple walking hand in hand beneath palm trees" loading="lazy" />
+                  <img src="images/tide-lift.webp" alt="Groom lifting bride above gentle ocean waves" loading="lazy" />
+                  <span class="slide-badge">Slideshow · 05</span>
                 </div>
                 <div class="gallery-caption">
-                  <span class="u-link">White Archway</span>
-                  <span class="sub">Editorial</span>
+                  <span class="u-link">By the Tide</span>
+                  <span class="sub">Prenup</span>
                 </div>
               </button>
 
               <button
                 type="button"
                 class="gallery-card"
-                data-slides="images/coastal-embrace.webp,images/coastal-walk.webp,images/beach-surf.webp,images/shoreline-grace.webp,images/beach-candid.webp"
-                data-title="Sunlit Embrace"
-                data-cat="Couples · Daylight Series"
-                data-desc="Warm backlit closeness along the shoreline, finished with clean filmic highlights."
+                data-slides="images/blue-archway.webp,images/blue-embrace.webp,images/blue-door.webp,images/blue-steps.webp,images/blue-gate.webp"
+                data-title="White Archway"
+                data-cat="Architectural Editorial"
+                data-desc="Framed inside a sunlit whitewashed coastal archway overlooking the horizon — minimalist symmetry and calm natural light."
               >
                 <div class="gallery-media-box">
-                  <img src="images/coastal-embrace.webp" alt="Backlit couple embracing on the beach" loading="lazy" />
+                  <img src="images/blue-archway.webp" alt="Couple framed by sunlit white archway overlooking sea" loading="lazy" />
                 </div>
                 <div class="gallery-caption">
-                  <span class="u-link">Sunlit Embrace</span>
-                  <span class="sub">Couples</span>
+                  <span class="u-link">White Archway</span>
+                  <span class="sub">Editorial</span>
                 </div>
               </button>
             </div>
 
-            <!-- Column 3 (center) -->
+            <!-- Column 3 (center hero) -->
             <div class="parallax-col col-3" data-speed="0.02">
               <button
                 type="button"
@@ -1339,17 +1618,22 @@
               <button
                 type="button"
                 class="gallery-card"
-                data-slides="images/blue-embrace.webp,images/blue-door.webp,images/blue-archway.webp,images/blue-steps.webp,images/blue-gate.webp"
-                data-title="Warm Stillness"
-                data-cat="Editorial Portrait · Sunlight"
-                data-desc="Tender close-up embrace against a bright sunlit whitewashed wall — clean skin tones and quiet editorial warmth."
+                data-slides="images/wedding-veil.jpg,images/wedding-prep.jpg,images/wedding-party-bw.jpg,images/wedding-groomsmen-bw.jpg,images/wedding-bouquet.jpg"
+                data-title="The Big Day"
+                data-cat="Full Wedding Slideshow · 5 Frames"
+                data-desc="From soft sunlit veil portraits and bridal preparation to unscripted monochrome laughter with family and friends."
               >
-                <div class="gallery-media-box">
-                  <img src="images/blue-embrace.webp" alt="Tender close-up couple embrace against white sunlit wall" loading="lazy" />
+                <div class="gallery-media-box slide-stack" data-cycle="4300">
+                  <img src="images/wedding-veil.jpg" alt="Ethereal backlit bride in lace gown and floral crown" class="active" loading="lazy" />
+                  <img src="images/wedding-prep.jpg" alt="Bridesmaid helping bride put on wedding heels" loading="lazy" />
+                  <img src="images/wedding-party-bw.jpg" alt="Joyful black and white wedding reception group" loading="lazy" />
+                  <img src="images/wedding-groomsmen-bw.jpg" alt="Heartwarming black and white groomsmen preparation" loading="lazy" />
+                  <img src="images/wedding-bouquet.jpg" alt="Smiling bride holding rose bouquet" loading="lazy" />
+                  <span class="slide-badge">Slideshow · 05</span>
                 </div>
                 <div class="gallery-caption">
-                  <span class="u-link">Warm Stillness</span>
-                  <span class="sub">Portrait</span>
+                  <span class="u-link">The Big Day</span>
+                  <span class="sub">Wedding</span>
                 </div>
               </button>
             </div>
@@ -1359,17 +1643,17 @@
               <button
                 type="button"
                 class="gallery-card"
-                data-slides="images/blue-door.webp,images/blue-embrace.webp,images/blue-archway.webp,images/blue-steps.webp,images/blue-gate.webp"
+                data-slides="images/blue-door.webp,images/blue-embrace.webp,images/blue-steps.webp,images/blue-gate.webp,images/blue-archway.webp"
                 data-title="Blue Is Truth"
                 data-cat="Pinned Slideshow · 5 Frames"
-                data-desc="Blue is the closest color to truth — architectural cobalt doorways, whitewashed steps, and sunlit editorial frames."
+                data-desc="Blue is the closest color to truth — architectural cobalt doorways, whitewashed walls, and effortless editorial presence."
               >
-                <div class="gallery-media-box slide-stack" data-cycle="4400">
-                  <img src="images/blue-door.webp" alt="Couple against vivid blue wooden door" class="active" loading="eager" />
-                  <img src="images/blue-embrace.webp" alt="Sunlit close-up embrace against white wall" loading="lazy" />
-                  <img src="images/blue-archway.webp" alt="Couple in white coastal archway" loading="lazy" />
+                <div class="gallery-media-box slide-stack" data-cycle="4500">
+                  <img src="images/blue-door.webp" alt="Couple posed against vibrant cobalt blue door" class="active" loading="eager" />
+                  <img src="images/blue-embrace.webp" alt="Tender couple embrace against sunlit white wall" loading="lazy" />
                   <img src="images/blue-steps.webp" alt="Couple beside blue gate 1523" loading="lazy" />
-                  <img src="images/blue-gate.webp" alt="Smiling couple beside white wall and blue gate" loading="lazy" />
+                  <img src="images/blue-gate.webp" alt="Smiling couple by cobalt doorway" loading="lazy" />
+                  <img src="images/blue-archway.webp" alt="White coastal archway couple portrait" loading="lazy" />
                   <span class="slide-badge">Slideshow · 05</span>
                 </div>
                 <div class="gallery-caption">
@@ -1381,17 +1665,17 @@
               <button
                 type="button"
                 class="gallery-card"
-                data-slides="images/beach-surf.webp,images/coastal-walk.webp,images/shoreline-grace.webp,images/coastal-embrace.webp,images/beach-candid.webp"
-                data-title="Surf &amp; Light"
-                data-cat="Coastal Series · Motion"
-                data-desc="Flowing white linen catching golden sea mist — effortless movement in luminous natural light."
+                data-slides="images/wedding-dance.jpg"
+                data-title="Celebration Circle"
+                data-cat="Wedding Reception · Motion Study"
+                data-desc="Slow-shutter kinetic motion framing the stillness of a couple's kiss at the center of a spinning beach reception circle."
               >
                 <div class="gallery-media-box">
-                  <img src="images/beach-surf.webp" alt="Woman in flowing white dress walking in shallow surf" loading="lazy" />
+                  <img src="images/wedding-dance.jpg" alt="Slow shutter spinning wedding dance circle around kissing couple" loading="lazy" />
                 </div>
                 <div class="gallery-caption">
-                  <span class="u-link">Surf &amp; Light</span>
-                  <span class="sub">Editorial</span>
+                  <span class="u-link">Celebration Circle</span>
+                  <span class="sub">Reception</span>
                 </div>
               </button>
             </div>
@@ -1401,34 +1685,39 @@
               <button
                 type="button"
                 class="gallery-card"
-                data-slides="images/shoreline-grace.webp,images/coastal-walk.webp,images/beach-surf.webp,images/coastal-embrace.webp,images/beach-candid.webp"
-                data-title="Shoreline Grace"
-                data-cat="Coastal Series · Lifestyle"
-                data-desc="Unhurried movement along the water's edge — airy white fabric, bright mist, and quiet joy."
+                data-slides="images/coastal-walk.webp,images/beach-surf.webp,images/shoreline-grace.webp,images/coastal-embrace.webp,images/beach-candid.webp"
+                data-title="A Walk on the Beach"
+                data-cat="Pinned Slideshow · 5 Frames"
+                data-desc="A walk on the beach soothes the soul — golden-hour coastal portraits in flowing white against soft pastel horizons."
               >
-                <div class="gallery-media-box">
-                  <img src="images/shoreline-grace.webp" alt="Woman raising arms along sandy shoreline" loading="eager" />
+                <div class="gallery-media-box slide-stack" data-cycle="3900">
+                  <img src="images/coastal-walk.webp" alt="Couple embracing on golden-hour beach" class="active" loading="eager" />
+                  <img src="images/beach-surf.webp" alt="Woman walking through shallow surf in flowing white dress" loading="lazy" />
+                  <img src="images/shoreline-grace.webp" alt="Woman raising arms along sandy shoreline" loading="lazy" />
+                  <img src="images/coastal-embrace.webp" alt="Warm backlit couple hug on the beach" loading="lazy" />
+                  <img src="images/beach-candid.webp" alt="Candid shoreline couple depth-of-field frame" loading="lazy" />
+                  <span class="slide-badge">Slideshow · 05</span>
                 </div>
                 <div class="gallery-caption">
-                  <span class="u-link">Shoreline Grace</span>
-                  <span class="sub">Lifestyle</span>
+                  <span class="u-link">A Walk on the Beach</span>
+                  <span class="sub">Pinned</span>
                 </div>
               </button>
 
               <button
                 type="button"
                 class="gallery-card"
-                data-slides="images/blue-gate.webp,images/blue-steps.webp,images/blue-door.webp,images/blue-archway.webp,images/blue-embrace.webp"
-                data-title="Gate 1523"
-                data-cat="Editorial · Architectural"
-                data-desc="Candid laughter beside whitewashed walls and vibrant cobalt blue — crisp Mediterranean daylight."
+                data-slides="images/bridal-pearl-hd.jpg"
+                data-title="Bridal Pearl"
+                data-cat="Wedding · Fine Art Portrait"
+                data-desc="Luminous natural-light bridal close-up capturing quiet joy, emerald sparkle, and delicate pearl detail."
               >
                 <div class="gallery-media-box">
-                  <img src="images/blue-gate.webp" alt="Smiling couple beside white wall and blue gate 1523" loading="lazy" />
+                  <img src="images/bridal-pearl-hd.jpg" alt="High-resolution close-up portrait of smiling bride adjusting earring" loading="lazy" />
                 </div>
                 <div class="gallery-caption">
-                  <span class="u-link">Gate 1523</span>
-                  <span class="sub">Couples</span>
+                  <span class="u-link">Bridal Pearl</span>
+                  <span class="sub">Portrait</span>
                 </div>
               </button>
             </div>
@@ -1451,54 +1740,114 @@
           <div class="filter-bar" role="tablist" aria-label="Filter stories">
             <button type="button" class="filter-chip active" data-filter="all">All</button>
             <button type="button" class="filter-chip" data-filter="wedding">Weddings</button>
+            <button type="button" class="filter-chip" data-filter="engagement">Pre-Wedding</button>
             <button type="button" class="filter-chip" data-filter="editorial">Editorial &amp; Slideshows</button>
-            <button type="button" class="filter-chip" data-filter="portrait">Portraits</button>
           </div>
         </div>
 
         <div class="stories-masonry" id="storiesGrid">
-          <!-- Pinned Slideshow 1 -->
+          <!-- Story 1: Mountain Dusk -->
           <button
             type="button"
             class="story-item"
-            data-cat="editorial"
-            data-slides="images/coastal-walk.webp,images/beach-surf.webp,images/shoreline-grace.webp,images/coastal-embrace.webp,images/beach-candid.webp"
-            data-title="A Walk on the Beach Soothes the Soul"
-            data-meta="Pinned Slideshow · 5 Frames"
-            data-desc="Airy coastal storytelling bathed in late-afternoon sun and pastel mountain horizons. Click Next to browse all 5 frames in this pinned series."
+            data-cat="engagement"
+            data-slides="images/mountain-1.jpg,images/mountain-2.jpg,images/mountain-3.jpg,images/mountain-4.jpg"
+            data-title="Mountain Dusk — Cliffside Engagement"
+            data-meta="Pre-Wedding Slideshow · 4 Frames"
+            data-desc="Warm golden dusk across high mountain cliffs — candid laughter, quiet tenderness, and luminous natural backlight."
           >
-            <div class="story-media-wrap is-slideshow slide-stack" data-cycle="4000">
-              <img src="images/coastal-walk.webp" alt="Couple on beach" class="active" loading="lazy" />
-              <img src="images/beach-surf.webp" alt="Woman walking in surf" loading="lazy" />
-              <img src="images/shoreline-grace.webp" alt="Shoreline white dress" loading="lazy" />
-              <img src="images/coastal-embrace.webp" alt="Close-up beach embrace" loading="lazy" />
-              <img src="images/beach-candid.webp" alt="Candid coastal frame" loading="lazy" />
-              <span class="slide-badge">Slideshow · 05</span>
+            <div class="story-media-wrap is-slideshow slide-stack" data-cycle="4200">
+              <img src="images/mountain-1.jpg" alt="Mountain engagement couple" class="active" loading="lazy" />
+              <img src="images/mountain-2.jpg" alt="Couple smiling on cliff" loading="lazy" />
+              <img src="images/mountain-3.jpg" alt="Warm sunset mountain hug" loading="lazy" />
+              <img src="images/mountain-4.jpg" alt="Mountain ridge natural portrait" loading="lazy" />
+              <span class="slide-badge">Slideshow · 04</span>
             </div>
-            <div class="story-label"><span class="u-link">A Walk on the Beach Soothes the Soul</span></div>
-            <div class="story-meta">Pinned Slideshow · Coastal Series</div>
+            <div class="story-label"><span class="u-link">Mountain Dusk — Cliffside Engagement</span></div>
+            <div class="story-meta">Pre-Wedding · 4-Frame Slideshow</div>
           </button>
 
-          <!-- Rain Wedding -->
+          <!-- Story 2: The Big Day Wedding -->
+          <button
+            type="button"
+            class="story-item"
+            data-cat="wedding"
+            data-slides="images/wedding-veil.jpg,images/wedding-bouquet.jpg,images/wedding-prep.jpg,images/wedding-party-bw.jpg,images/wedding-groomsmen-bw.jpg"
+            data-title="The Big Day — Prep to Celebration"
+            data-meta="Wedding Documentary · 5 Frames"
+            data-desc="Full-day documentary storytelling from sunlit bridal veil portraits to joyous black-and-white reception memories."
+          >
+            <div class="story-media-wrap is-slideshow slide-stack" data-cycle="4500">
+              <img src="images/wedding-veil.jpg" alt="Backlit bridal veil portrait" class="active" loading="lazy" />
+              <img src="images/wedding-bouquet.jpg" alt="Bride holding peach roses" loading="lazy" />
+              <img src="images/wedding-prep.jpg" alt="Bridal shoes preparation" loading="lazy" />
+              <img src="images/wedding-party-bw.jpg" alt="B&W wedding party celebration" loading="lazy" />
+              <img src="images/wedding-groomsmen-bw.jpg" alt="B&W groomsmen moment" loading="lazy" />
+              <span class="slide-badge">Slideshow · 05</span>
+            </div>
+            <div class="story-label"><span class="u-link">The Big Day — Prep to Celebration</span></div>
+            <div class="story-meta">Weddings · 5-Frame Slideshow</div>
+          </button>
+
+          <!-- Story 3: By the Tide -->
+          <button
+            type="button"
+            class="story-item"
+            data-cat="engagement"
+            data-slides="images/tide-seagulls.webp,images/tide-water.webp,images/tide-bw.webp,images/tide-palms.webp,images/tide-lift.webp"
+            data-title="By the Tide — Seagulls &amp; Surf"
+            data-meta="Coastal Prenup · 5 Frames"
+            data-desc="Playful coastal energy, mirror reflections across shallow waves, and timeless monochrome film texture."
+          >
+            <div class="story-media-wrap is-slideshow slide-stack" data-cycle="3900">
+              <img src="images/tide-seagulls.webp" alt="Couple running by sea with seagulls" class="active" loading="lazy" />
+              <img src="images/tide-water.webp" alt="Standing on calm ocean surface" loading="lazy" />
+              <img src="images/tide-bw.webp" alt="Black and white water hand-hold" loading="lazy" />
+              <img src="images/tide-palms.webp" alt="Palm trees ocean walk" loading="lazy" />
+              <img src="images/tide-lift.webp" alt="Couple lifted over gentle surf" loading="lazy" />
+              <span class="slide-badge">Slideshow · 05</span>
+            </div>
+            <div class="story-label"><span class="u-link">By the Tide — Seagulls &amp; Surf</span></div>
+            <div class="story-meta">Pre-Wedding · 5-Frame Slideshow</div>
+          </button>
+
+          <!-- Story 4: Celebration Circle & Bridal Pearl -->
+          <button
+            type="button"
+            class="story-item"
+            data-cat="wedding"
+            data-slides="images/wedding-dance.jpg,images/bridal-pearl-hd.jpg"
+            data-title="Celebration Circle — Beach Reception"
+            data-meta="Wedding Highlights · 2 Frames"
+            data-desc="Kinetic slow-shutter celebration surrounded by loved ones, paired with quiet fine-art bridal portraiture."
+          >
+            <div class="story-media-wrap">
+              <img src="images/wedding-dance.jpg" alt="Spinning wedding reception dance circle" loading="lazy" />
+            </div>
+            <div class="story-label"><span class="u-link">Celebration Circle — Beach Reception</span></div>
+            <div class="story-meta">Weddings · Motion &amp; Portrait</div>
+          </button>
+
+          <!-- Story 5: As It Rains -->
           <button
             type="button"
             class="story-item"
             data-cat="wedding"
             data-slides="images/rain-kiss.webp,images/rain-intimate.webp"
             data-title="As It Rains, Kiss Me"
-            data-meta="Fort St. John · Wedding Series (2 Frames)"
+            data-meta="Fort St. John · Wedding Cinema (2 Frames)"
             data-desc="Captured through real rainfall with cinema-grade lighting — turning unpredictable weather into an unforgettable editorial frame."
           >
             <div class="story-media-wrap is-slideshow slide-stack" data-cycle="4800">
               <img src="images/rain-kiss.webp" alt="Couple kissing in the rain" class="active" loading="lazy" />
-              <img src="images/rain-intimate.webp" alt="Close-up rain couple" loading="lazy" />
+              <img src="images/rain-intimate.webp" alt="Intimate close-up in rain" loading="lazy" />
               <span class="slide-badge">Series · 02</span>
             </div>
             <div class="story-label"><span class="u-link">As It Rains, Kiss Me</span></div>
             <div class="story-meta">Fort St. John · Wedding</div>
           </button>
 
-          <!-- Pinned Slideshow 2 -->
+          <!-- Story 6: Blue Is Truth -->
           <button
             type="button"
             class="story-item"
@@ -1508,7 +1857,7 @@
             data-meta="Pinned Slideshow · 5 Frames"
             data-desc="Minimalist coastal architecture anchored by electric cobalt doors, sunlit whitewashed walls, and effortless couple chemistry."
           >
-            <div class="story-media-wrap is-slideshow slide-stack" data-cycle="4300">
+            <div class="story-media-wrap is-slideshow slide-stack" data-cycle="4400">
               <img src="images/blue-door.webp" alt="Blue wooden door editorial" class="active" loading="lazy" />
               <img src="images/blue-embrace.webp" alt="Sunlit whitewall embrace" loading="lazy" />
               <img src="images/blue-archway.webp" alt="White coastal archway" loading="lazy" />
@@ -1520,106 +1869,26 @@
             <div class="story-meta">Pinned Slideshow · Editorial</div>
           </button>
 
-          <!-- White Archway HD -->
+          <!-- Story 7: A Walk on the Beach -->
           <button
             type="button"
             class="story-item"
             data-cat="editorial"
-            data-slides="images/blue-archway.webp,images/blue-door.webp,images/blue-embrace.webp,images/blue-steps.webp,images/blue-gate.webp"
-            data-title="White Archway — Coastal Symmetry"
-            data-meta="Editorial · Architectural Light"
-            data-desc="Framed inside a sunlit whitewashed archway overlooking the horizon — minimalist geometry and crisp natural exposure."
+            data-slides="images/coastal-walk.webp,images/beach-surf.webp,images/shoreline-grace.webp,images/coastal-embrace.webp,images/beach-candid.webp"
+            data-title="A Walk on the Beach Soothes the Soul"
+            data-meta="Pinned Slideshow · 5 Frames"
+            data-desc="Airy coastal storytelling bathed in late-afternoon sun and pastel mountain horizons."
           >
-            <div class="story-media-wrap">
-              <img src="images/blue-archway.webp" alt="Couple framed by white coastal archway" loading="lazy" />
+            <div class="story-media-wrap is-slideshow slide-stack" data-cycle="4100">
+              <img src="images/coastal-walk.webp" alt="Couple on beach" class="active" loading="lazy" />
+              <img src="images/beach-surf.webp" alt="Woman walking in surf" loading="lazy" />
+              <img src="images/shoreline-grace.webp" alt="Shoreline white dress" loading="lazy" />
+              <img src="images/coastal-embrace.webp" alt="Close-up beach embrace" loading="lazy" />
+              <img src="images/beach-candid.webp" alt="Candid coastal frame" loading="lazy" />
+              <span class="slide-badge">Slideshow · 05</span>
             </div>
-            <div class="story-label"><span class="u-link">White Archway — Coastal Symmetry</span></div>
-            <div class="story-meta">Editorial · Architecture</div>
-          </button>
-
-          <!-- Sunlit Whitewall Embrace HD -->
-          <button
-            type="button"
-            class="story-item"
-            data-cat="portrait"
-            data-slides="images/blue-embrace.webp,images/coastal-embrace.webp"
-            data-title="Warm Stillness — Intimate Study"
-            data-meta="Couples · Natural Light Portrait"
-            data-desc="Soft sunlit intimacy against clean white texture — natural skin tones, gentle shadows, and unhurried presence."
-          >
-            <div class="story-media-wrap">
-              <img src="images/blue-embrace.webp" alt="Intimate sunlit couple embrace against white wall" loading="lazy" />
-            </div>
-            <div class="story-label"><span class="u-link">Warm Stillness — Intimate Study</span></div>
-            <div class="story-meta">Portraits · Couples</div>
-          </button>
-
-          <!-- Golden Surf Motion HD -->
-          <button
-            type="button"
-            class="story-item"
-            data-cat="wedding"
-            data-slides="images/beach-surf.webp,images/shoreline-grace.webp,images/beach-candid.webp"
-            data-title="Surf &amp; Light — Coastal Motion"
-            data-meta="Coastal Series · Golden Hour"
-            data-desc="Airy white linen drifting above shallow waves in warm coastal backlight."
-          >
-            <div class="story-media-wrap">
-              <img src="images/beach-surf.webp" alt="Woman walking in shallow surf in flowing white dress" loading="lazy" />
-            </div>
-            <div class="story-label"><span class="u-link">Surf &amp; Light — Coastal Motion</span></div>
-            <div class="story-meta">Coastal Series · Wedding</div>
-          </button>
-
-          <!-- Gate 1523 HD -->
-          <button
-            type="button"
-            class="story-item"
-            data-cat="portrait"
-            data-slides="images/blue-gate.webp,images/blue-steps.webp"
-            data-title="Gate 1523 — Daylight Portraits"
-            data-meta="Editorial · Couples"
-            data-desc="Crisp daylight and vivid cobalt framing effortless laughter between two frames."
-          >
-            <div class="story-media-wrap">
-              <img src="images/blue-gate.webp" alt="Smiling couple beside white wall and blue gate 1523" loading="lazy" />
-            </div>
-            <div class="story-label"><span class="u-link">Gate 1523 — Daylight Portraits</span></div>
-            <div class="story-meta">Editorial · Portraits</div>
-          </button>
-
-          <!-- Candid Beach Walk HD -->
-          <button
-            type="button"
-            class="story-item"
-            data-cat="editorial"
-            data-slides="images/beach-candid.webp,images/coastal-walk.webp,images/shoreline-grace.webp"
-            data-title="Shoreline Rhythm — Candid Study"
-            data-meta="Coastal Series · Editorial"
-            data-desc="Layered depth-of-field storytelling across sunlit sand and pale ocean mist."
-          >
-            <div class="story-media-wrap">
-              <img src="images/beach-candid.webp" alt="Candid shoreline couple depth-of-field portrait" loading="lazy" />
-            </div>
-            <div class="story-label"><span class="u-link">Shoreline Rhythm — Candid Study</span></div>
-            <div class="story-meta">Coastal Series · Editorial</div>
-          </button>
-
-          <!-- Rain Intimate HD -->
-          <button
-            type="button"
-            class="story-item"
-            data-cat="wedding"
-            data-slides="images/rain-intimate.webp,images/rain-kiss.webp"
-            data-title="Allow Me to Feel Your Love"
-            data-meta="Fort St. John · Wedding Portrait"
-            data-desc="Close-up rain-lit wedding frame highlighting crisp falling raindrops and deep emotional stillness."
-          >
-            <div class="story-media-wrap">
-              <img src="images/rain-intimate.webp" alt="Intimate rain close-up wedding portrait" loading="lazy" />
-            </div>
-            <div class="story-label"><span class="u-link">Allow Me to Feel Your Love</span></div>
-            <div class="story-meta">Fort St. John · Wedding</div>
+            <div class="story-label"><span class="u-link">A Walk on the Beach Soothes the Soul</span></div>
+            <div class="story-meta">Pinned Slideshow · Coastal Series</div>
           </button>
         </div>
 
@@ -1635,6 +1904,85 @@
         </div>
       </section>
 
+      <!-- Wedding Rates & Packages Section (CAD) -->
+      <section class="rates-section" id="rates">
+        <div class="rates-head">
+          <div>
+            <h2 class="stories-title">Rates</h2>
+          </div>
+          <p class="rates-note">
+            Transparent Canadian Dollar (CAD) wedding &amp; engagement packages. Select a
+            package below to build an instant custom quotation.
+          </p>
+        </div>
+
+        <div class="rates-grid">
+          <!-- Package 1: Pre-Wedding / Prenup -->
+          <article class="rate-card">
+            <div>
+              <div class="rate-kicker">01 / Engagement Session</div>
+              <h3>Pre-Wedding &amp; Prenup</h3>
+              <div class="rate-price">$500<span>CAD</span></div>
+              <p class="rate-sub">3 hours minimum · On-location session</p>
+              <ul class="rate-list">
+                <li>3 hours minimum Pre-Wedding / Prenup session</li>
+                <li>50 edited copies (artist choice)</li>
+                <li>Raw and edited photos included</li>
+                <li>3R loose prints (50 pieces)</li>
+                <li>Prenup photo slideshow</li>
+              </ul>
+            </div>
+            <button type="button" class="c-btn dark" data-open-quote="prenup">
+              Estimate Pre-Wedding Quote →
+            </button>
+          </article>
+
+          <!-- Package 2: The Big Day Wedding -->
+          <article class="rate-card">
+            <div>
+              <div class="rate-kicker">02 / Full Coverage</div>
+              <h3>The Big Day Wedding</h3>
+              <div class="rate-price">$2,000<span>CAD</span></div>
+              <p class="rate-sub">Preparation, ceremony &amp; reception / party</p>
+              <ul class="rate-list">
+                <li>Two photographers</li>
+                <li>Full wedding photo coverage (prep, ceremony &amp; party)</li>
+                <li>4R loose prints (75 pieces)</li>
+                <li>Raw and edited photos included</li>
+                <li>200 minimal edited photos (artist selection, no background changing)</li>
+                <li>Onsite photo slideshow</li>
+                <li>Saved on Customized Wooden USB Box</li>
+              </ul>
+            </div>
+            <button type="button" class="c-btn dark" data-open-quote="bigday">
+              Estimate Wedding Quote →
+            </button>
+          </article>
+
+          <!-- Keepsake Visual: Customized USB Box -->
+          <aside class="keepsake-card">
+            <div class="keepsake-img-wrap">
+              <img
+                src="images/usb-box.jpg"
+                alt="RedArt.studio Customized Wooden USB Box and loose prints"
+                loading="lazy"
+              />
+            </div>
+            <div class="keepsake-body">
+              <div class="rate-kicker">Handcrafted Delivery</div>
+              <h4>Customized Wooden USB Box</h4>
+              <p>
+                Every Big Day Wedding collection is delivered with your curated loose prints
+                inside a signature engraved RedArt.studio wooden keepsake box.
+              </p>
+              <button type="button" class="c-btn" data-open-quote="bundle" style="width: 100%;">
+                Bundle Both ($2,500 CAD) →
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
       <!-- About & Services -->
       <section class="studio-section" id="about">
         <div class="studio-intro">
@@ -1646,11 +1994,11 @@
             </h2>
             <p class="studio-body">
               Founded by photographer and Director of Photography <strong>Richard</strong>
-              (<strong>RedArt Fotos</strong>), RedArt.studio creates editorial wedding
+              (<strong>RedArt Fotos</strong>), RedArt.studio creates fine-art wedding
               photography, commercial campaigns, and rhythm-driven cinema reels across
-              Canada, the Philippines, Oman, the UAE, Georgia, Armenia, and Bahrain. Every
-              commission balances clean minimalist framing with authentic color and quiet
-              emotional permanence.
+              Canada, the Philippines, Oman, the UAE, Georgia, Armenia, and Bahrain. Stay
+              inspired — every commission balances clean minimalist framing with authentic
+              color and quiet emotional permanence.
             </p>
           </div>
         </div>
@@ -1660,8 +2008,8 @@
             <div class="service-index">01 / Weddings</div>
             <h3>Wedding Photography &amp; Cinema Trailers</h3>
             <p>
-              Full-day documentary coverage, rain-or-shine couple portraits, and beat-synced
-              wedding highlight reels edited for timeless replay.
+              Full-day two-photographer coverage from preparation to party, rain-or-shine
+              couple portraits, and beat-synced highlight reels.
             </p>
           </div>
 
@@ -1675,11 +2023,11 @@
           </div>
 
           <div class="service-block">
-            <div class="service-index">03 / Portraits &amp; Reels</div>
-            <h3>Editorial Portraits &amp; Family Stories</h3>
+            <div class="service-index">03 / Engagement &amp; Reels</div>
+            <h3>Pre-Wedding Sessions &amp; Editorial Portraits</h3>
             <p>
-              Natural-light portrait sessions, beauty reels, and unscripted family stories
-              finished with refined skin tones and gallery-grade clarity.
+              Natural-light engagement sessions, fine-art slideshows, and portrait stories
+              finished with refined skin tones and gallery clarity.
             </p>
           </div>
         </div>
@@ -1695,7 +2043,7 @@
             <em>RedArt.studio</em> is cinema.
           </p>
           <p>
-            We make honest work.<br />
+            Stay inspired.<br />
             <em>Come create with us.</em>
           </p>
         </div>
@@ -1705,10 +2053,9 @@
             <h4>Work</h4>
             <ul>
               <li><a href="#stories" class="u-link" data-footer-filter="wedding">Weddings</a></li>
+              <li><a href="#stories" class="u-link" data-footer-filter="engagement">Pre-Wedding</a></li>
               <li><a href="#stories" class="u-link" data-footer-filter="editorial">Editorial &amp; Slideshows</a></li>
-              <li><a href="#stories" class="u-link" data-footer-filter="portrait">Portraits</a></li>
-              <li><a href="#stories" class="u-link" data-footer-filter="family">Family</a></li>
-              <li><a href="#services" class="u-link">Commercial + DoP</a></li>
+              <li><a href="#rates" class="u-link">CAD Packages</a></li>
             </ul>
           </div>
 
@@ -1716,9 +2063,9 @@
             <h4>Explore</h4>
             <ul>
               <li><a href="#stories" class="u-link">Stories</a></li>
+              <li><a href="#rates" class="u-link">Rates</a></li>
               <li><a href="#about" class="u-link">About</a></li>
-              <li><a href="#services" class="u-link">Services</a></li>
-              <li><button type="button" class="u-link" id="footerInquire">Inquire</button></li>
+              <li><button type="button" class="u-link" id="footerInquire">Quotation &amp; Inquire</button></li>
             </ul>
           </div>
 
@@ -1732,6 +2079,15 @@
                   rel="noopener noreferrer"
                   class="u-link"
                   >Instagram</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.facebook.com/redartfotos"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="u-link"
+                  >Facebook</a
                 >
               </li>
               <li>
@@ -1777,53 +2133,116 @@
           <div class="lb-cat" id="lbCat"></div>
           <h3 id="lbTitle"></h3>
           <p id="lbDesc"></p>
-          <button type="button" class="c-btn" id="lbInquire">Inquire About a Session</button>
+          <button type="button" class="c-btn dark" id="lbInquire">Build a Quotation →</button>
         </div>
       </div>
     </div>
 
-    <!-- Slide-Over Inquiry Drawer -->
+    <!-- Slide-Over Inquiry + Live CAD Quotation Calculator Drawer -->
     <div class="drawer-backdrop" id="drawerBackdrop"></div>
     <aside class="inquire-drawer" id="inquireDrawer" aria-hidden="true">
       <div>
         <div class="drawer-head">
-          <span>Inquire · RedArt.studio</span>
+          <span>Quotation &amp; Inquiry · RedArt.studio</span>
           <button type="button" class="u-link" id="closeInquire">Close ×</button>
         </div>
 
-        <h2 class="drawer-title">Let’s create together.</h2>
+        <h2 class="drawer-title">Build Your Quote.</h2>
         <p class="drawer-sub">
-          Available for weddings, commercial productions, portraits, and reels worldwide.
+          Select your packages below for an instant CAD estimate, then send your booking
+          inquiry directly to Richard.
         </p>
 
+        <!-- Interactive Quotation Calculator -->
+        <div class="quote-box" aria-label="Wedding Quotation Calculator">
+          <div class="quote-box-label">Select Packages &amp; Add-Ons (CAD)</div>
+
+          <label class="pkg-option">
+            <div class="pkg-left">
+              <input type="checkbox" id="pkgBigDay" value="2000" checked />
+              <div>
+                <div class="pkg-name">The Big Day Wedding</div>
+                <div class="pkg-detail">
+                  2 photographers · Prep to party · 75 4R prints · 200 edited + raw · Onsite slideshow · Customized USB Box
+                </div>
+              </div>
+            </div>
+            <div class="pkg-price">$2,000</div>
+          </label>
+
+          <label class="pkg-option">
+            <div class="pkg-left">
+              <input type="checkbox" id="pkgPrenup" value="500" />
+              <div>
+                <div class="pkg-name">Pre-Wedding / Prenup Session</div>
+                <div class="pkg-detail">
+                  3 hrs min · 50 edited + raw · 50 3R loose prints · Prenup slideshow
+                </div>
+              </div>
+            </div>
+            <div class="pkg-price">+$500</div>
+          </label>
+
+          <label class="pkg-option">
+            <div class="pkg-left">
+              <input type="checkbox" id="pkgReel" value="450" />
+              <div>
+                <div class="pkg-name">Cinema Highlight Reel / Trailer</div>
+                <div class="pkg-detail">
+                  Beat-synced 9:16 social reel &amp; cinematic trailer edit
+                </div>
+              </div>
+            </div>
+            <div class="pkg-price">+$450</div>
+          </label>
+
+          <div class="stepper-row">
+            <div>
+              <div class="pkg-name">Extra Coverage Hours</div>
+              <div class="pkg-detail">Optional extended coverage ($150 CAD / hr)</div>
+            </div>
+            <div class="stepper-ctrl">
+              <button type="button" id="hrsMinus" aria-label="Decrease extra hours">−</button>
+              <span id="hrsDisplay">0 hr</span>
+              <button type="button" id="hrsPlus" aria-label="Increase extra hours">+</button>
+            </div>
+          </div>
+
+          <div class="quote-total-bar">
+            <small>Estimated Total</small>
+            <div class="quote-total-amount" id="quoteTotal">$2,000 CAD</div>
+          </div>
+        </div>
+
         <form class="form-stack" id="inquiryForm">
-          <div class="field">
-            <label for="inqName">Name</label>
-            <input id="inqName" name="name" type="text" placeholder="Your full name" required />
+          <div class="form-row-2">
+            <div class="field">
+              <label for="inqName">Your Name</label>
+              <input id="inqName" name="name" type="text" placeholder="Full name" required />
+            </div>
+            <div class="field">
+              <label for="inqEmail">Email</label>
+              <input id="inqEmail" name="email" type="email" placeholder="you@example.com" required />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="inqDate">Event Date</label>
+              <input id="inqDate" name="date" type="text" placeholder="e.g. Oct 2026" />
+            </div>
+            <div class="field">
+              <label for="inqLocation">City / Venue</label>
+              <input id="inqLocation" name="location" type="text" placeholder="e.g. Fort St. John, BC" />
+            </div>
           </div>
           <div class="field">
-            <label for="inqEmail">Email</label>
-            <input id="inqEmail" name="email" type="email" placeholder="you@example.com" required />
+            <label for="inqMessage">Notes / Vision</label>
+            <textarea id="inqMessage" name="message" placeholder="Tell us about your celebration, timeline, or custom requests..." required></textarea>
           </div>
-          <div class="field">
-            <label for="inqType">Commission</label>
-            <select id="inqType" name="type">
-              <option value="Wedding Photography / Cinema">Wedding Photography / Cinema</option>
-              <option value="Commercial / DoP Production">Commercial / DoP Production</option>
-              <option value="Editorial Portrait / Beauty Reel">Editorial Portrait / Beauty Reel</option>
-              <option value="Family & Lifestyle Session">Family &amp; Lifestyle Session</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="inqDate">Date &amp; Location</label>
-            <input id="inqDate" name="date" type="text" placeholder="e.g. Autumn 2026 · Canada" />
-          </div>
-          <div class="field">
-            <label for="inqMessage">Project Notes</label>
-            <textarea id="inqMessage" name="message" placeholder="Tell us about your story or brief..." required></textarea>
-          </div>
-          <div style="padding-top: 8px;">
-            <button type="submit" class="c-btn" style="width: 100%;">Send Inquiry via Email</button>
+          <div style="padding-top: 6px;">
+            <button type="submit" class="c-btn dark" style="width: 100%;">
+              Send Custom Quotation Request →
+            </button>
           </div>
         </form>
       </div>
@@ -1870,7 +2289,7 @@
         { passive: true }
       );
 
-      // Auto-cycling editorial slideshows (vivmgmt cycling rhythm)
+      // Auto-cycling editorial slideshows
       if (!prefersReduced) {
         document.querySelectorAll(".slide-stack[data-cycle]").forEach((stack) => {
           const imgs = stack.querySelectorAll("img");
@@ -2023,7 +2442,7 @@
         if (e.target === lightbox) closeLightbox();
       });
 
-      // Inquiry Drawer
+      // Live CAD Wedding Quotation Calculator + Inquiry Drawer
       const inquireDrawer = document.getElementById("inquireDrawer");
       const drawerBackdrop = document.getElementById("drawerBackdrop");
       const openInquire = document.getElementById("openInquire");
@@ -2032,7 +2451,64 @@
       const mobileInquire = document.getElementById("mobileInquire");
       const lbInquire = document.getElementById("lbInquire");
 
-      function setDrawerOpen(open) {
+      const pkgBigDay = document.getElementById("pkgBigDay");
+      const pkgPrenup = document.getElementById("pkgPrenup");
+      const pkgReel = document.getElementById("pkgReel");
+      const hrsMinus = document.getElementById("hrsMinus");
+      const hrsPlus = document.getElementById("hrsPlus");
+      const hrsDisplay = document.getElementById("hrsDisplay");
+      const quoteTotal = document.getElementById("quoteTotal");
+
+      let extraHours = 0;
+
+      function updateQuoteTotal() {
+        let total = 0;
+        if (pkgBigDay.checked) total += 2000;
+        if (pkgPrenup.checked) total += 500;
+        if (pkgReel.checked) total += 450;
+        total += extraHours * 150;
+        hrsDisplay.textContent = `${extraHours} ${extraHours === 1 ? "hr" : "hrs"}`;
+        quoteTotal.textContent =
+          total > 0 ? `$${total.toLocaleString("en-CA")} CAD` : "Custom Quote";
+        return total;
+      }
+
+      [pkgBigDay, pkgPrenup, pkgReel].forEach((cb) =>
+        cb.addEventListener("change", updateQuoteTotal)
+      );
+      hrsMinus.addEventListener("click", () => {
+        if (extraHours > 0) {
+          extraHours -= 1;
+          updateQuoteTotal();
+        }
+      });
+      hrsPlus.addEventListener("click", () => {
+        if (extraHours < 8) {
+          extraHours += 1;
+          updateQuoteTotal();
+        }
+      });
+
+      function setDrawerOpen(open, preset) {
+        if (preset === "prenup") {
+          pkgBigDay.checked = false;
+          pkgPrenup.checked = true;
+          pkgReel.checked = false;
+          extraHours = 0;
+          updateQuoteTotal();
+        } else if (preset === "bigday") {
+          pkgBigDay.checked = true;
+          pkgPrenup.checked = false;
+          pkgReel.checked = false;
+          extraHours = 0;
+          updateQuoteTotal();
+        } else if (preset === "bundle") {
+          pkgBigDay.checked = true;
+          pkgPrenup.checked = true;
+          pkgReel.checked = false;
+          extraHours = 0;
+          updateQuoteTotal();
+        }
         inquireDrawer.classList.toggle("open", open);
         drawerBackdrop.classList.toggle("open", open);
         inquireDrawer.setAttribute("aria-hidden", String(!open));
@@ -2049,6 +2525,9 @@
         closeLightbox();
         setDrawerOpen(true);
       });
+      document.querySelectorAll("[data-open-quote]").forEach((btn) => {
+        btn.addEventListener("click", () => setDrawerOpen(true, btn.dataset.openQuote));
+      });
       closeInquire.addEventListener("click", () => setDrawerOpen(false));
       drawerBackdrop.addEventListener("click", () => setDrawerOpen(false));
 
@@ -2063,18 +2542,27 @@
         }
       });
 
-      // Form -> pre-filled mailto
+      // Form -> pre-filled Wedding Quotation mailto
       document.getElementById("inquiryForm").addEventListener("submit", (e) => {
         e.preventDefault();
         const fd = new FormData(e.target);
+        const total = updateQuoteTotal();
+        const selected = [];
+        if (pkgBigDay.checked) selected.push("- The Big Day Wedding ($2,000 CAD)");
+        if (pkgPrenup.checked) selected.push("- Pre-Wedding / Prenup Session, 3 hrs min ($500 CAD)");
+        if (pkgReel.checked) selected.push("- Cinema Highlight Reel / Trailer (+$450 CAD)");
+        if (extraHours > 0) selected.push(`- Extra Coverage: ${extraHours} hr(s) (+$${extraHours * 150} CAD)`);
+
         const subject = encodeURIComponent(
-          `RedArt.studio Inquiry — ${fd.get("type")} (${fd.get("name")})`
+          `RedArt.studio Quotation Request (${total > 0 ? `$${total.toLocaleString("en-CA")} CAD` : "Custom"}) — ${fd.get("name")}`
         );
         const body = encodeURIComponent(
-          `Name: ${fd.get("name")}\nEmail: ${fd.get("email")}\nCommission: ${fd.get("type")}\nDate & Location: ${fd.get("date") || "Flexible"}\n\nNotes:\n${fd.get("message")}`
+          `Name: ${fd.get("name")}\nEmail: ${fd.get("email")}\nEvent Date: ${fd.get("date") || "Flexible"}\nCity / Venue: ${fd.get("location") || "TBD"}\n\nSelected Packages:\n${selected.length ? selected.join("\n") : "- Custom Inquiry"}\n\nEstimated Total: ${total > 0 ? `$${total.toLocaleString("en-CA")} CAD` : "Custom Quote"}\n\nNotes:\n${fd.get("message")}`
         );
         window.location.href = `mailto:richard.pagulayan@gmail.com?subject=${subject}&body=${body}`;
       });
+
+      updateQuoteTotal();
     </script>
   </body>
 </html>
