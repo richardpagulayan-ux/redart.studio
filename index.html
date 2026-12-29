@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RedArt.studio — Photography &amp; Cinema Reels</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0f0e0d;
+        --surface: #181614;
+        --surface-2: #211e1b;
+        --ink: #f7f4ee;
+        --muted: #a69f95;
+        --gold: #d9b98b;
+        --red: #c93b42;
+        --line: rgba(247, 244, 238, 0.12);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      /* Nav */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        backdrop-filter: blur(14px);
+        background: rgba(15, 14, 13, 0.78);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-inner {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 18px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 1.4rem;
+        letter-spacing: 0.04em;
+        display: flex;
+        align-items: baseline;
+        gap: 2px;
+      }
+      .brand .accent {
+        color: var(--red);
+      }
+      .brand .dot {
+        color: var(--gold);
+        font-style: italic;
+      }
+      nav {
+        display: flex;
+        gap: 28px;
+        font-size: 0.85rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      nav a:hover {
+        color: var(--ink);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 26px;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        transition: all 0.25s ease;
+        cursor: pointer;
+        border: 1px solid transparent;
+      }
+      .btn-primary {
+        background: var(--gold);
+        color: #141210;
+      }
+      .btn-primary:hover {
+        background: #ebd0a7;
+        transform: translateY(-1px);
+      }
+      .btn-ghost {
+        border-color: var(--line);
+        color: var(--ink);
+        background: transparent;
+      }
+      .btn-ghost:hover {
+        border-color: var(--gold);
+        color: var(--gold);
+      }
+      /* Hero */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 116px 24px 104px;
+        background:
+          radial-gradient(ellipse 75% 55% at 50% -10%, rgba(217, 185, 139, 0.18), transparent 65%),
+          radial-gradient(ellipse 50% 40% at 85% 30%, rgba(201, 59, 66, 0.10), transparent 70%);
+      }
+      .hero-inner {
+        max-width: 960px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.76rem;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 22px;
+      }
+      h1 {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(2.6rem, 6.2vw, 4.9rem);
+        font-weight: 400;
+        line-height: 1.08;
+        letter-spacing: -0.015em;
+        margin-bottom: 24px;
+      }
+      h1 em {
+        font-style: italic;
+        color: var(--gold);
+      }
+      .hero p {
+        max-width: 620px;
+        margin: 0 auto 38px;
+        color: var(--muted);
+        font-size: 1.05rem;
+        font-weight: 300;
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+      }
+      /* Sections */
+      section {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 84px 24px;
+      }
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 42px;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 22px;
+      }
+      .section-head h2 {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+        font-weight: 400;
+      }
+      .section-head span {
+        font-size: 0.8rem;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      /* Showcase Grid */
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 24px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        overflow: hidden;
+        transition: transform 0.3s ease, border-color 0.3s ease;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(217, 185, 139, 0.45);
+      }
+      .card-visual {
+        height: 280px;
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        padding: 24px;
+      }
+      .v-wedding {
+        background: linear-gradient(155deg, #2b231d 0%, #5c4635 52%, #1d1917 100%);
+      }
+      .v-beauty {
+        background: linear-gradient(155deg, #2b3027 0%, #6d7564 52%, #1d1e1b 100%);
+      }
+      .v-family {
+        background: linear-gradient(155deg, #332722 0%, #806351 52%, #1b1816 100%);
+      }
+      .pill {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        background: rgba(15, 14, 13, 0.65);
+        border: 1px solid rgba(217, 185, 139, 0.4);
+        color: var(--gold);
+        backdrop-filter: blur(8px);
+      }
+      .card-body {
+        padding: 24px;
+      }
+      .card-body h3 {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: 1.4rem;
+        font-weight: 400;
+        margin-bottom: 10px;
+      }
+      .card-body p {
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+      /* Services */
+      .service-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 32px 28px;
+      }
+      .service-num {
+        font-family: "Playfair Display", Georgia, serif;
+        font-style: italic;
+        font-size: 1.35rem;
+        color: var(--gold);
+        margin-bottom: 14px;
+      }
+      .service-card h3 {
+        font-size: 1.15rem;
+        font-weight: 500;
+        margin-bottom: 10px;
+      }
+      .service-card p {
+        color: var(--muted);
+        font-size: 0.93rem;
+      }
+      /* Contact CTA */
+      .cta-box {
+        background:
+          radial-gradient(ellipse 80% 70% at 50% 0%, rgba(217, 185, 139, 0.14), transparent 70%),
+          var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 26px;
+        padding: 68px 32px;
+        text-align: center;
+      }
+      .cta-box h2 {
+        font-family: "Playfair Display", Georgia, serif;
+        font-size: clamp(2rem, 3.6vw, 3rem);
+        font-weight: 400;
+        margin-bottom: 16px;
+      }
+      .cta-box p {
+        max-width: 540px;
+        margin: 0 auto 32px;
+        color: var(--muted);
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 34px 24px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      @media (max-width: 680px) {
+        nav {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav-inner">
+        <a href="#" class="brand">
+          <span class="accent">Red</span>Art<span class="dot">.studio</span>
+        </a>
+        <nav>
+          <a href="#work">Portfolio</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Book a Shoot</a>
+        </nav>
+        <a href="#contact" class="btn btn-ghost">Inquire</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="hero-inner">
+          <span class="eyebrow">RedArt Fotos · Photography &amp; Cinema Reels</span>
+          <h1>Timeless <em>light</em>, crafted into living stories.</h1>
+          <p>
+            Editorial portrait photography, heartfelt wedding trailers, and sunlit family
+            stories — captured and color-graded with signature warmth by RedArt.studio.
+          </p>
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary">View Featured Work</a>
+            <a href="#contact" class="btn btn-ghost">Book Your Session</a>
+          </div>
+        </div>
+      </div>
+
+      <section id="work">
+        <div class="section-head">
+          <div>
+            <span>Selected Stories</span>
+            <h2>Featured Films &amp; Galleries</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-visual v-wedding">
+              <span class="pill">Wedding Trailer · 24fps</span>
+            </div>
+            <div class="card-body">
+              <h3>Evan &amp; Emi</h3>
+              <p>
+                Open-prairie ceremony, horseback arrival, and golden-hour portraits edited
+                into a punchy fast-beat and dramatic wedding trailer.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-visual v-beauty">
+              <span class="pill">Beauty Editorial · Reel</span>
+            </div>
+            <div class="card-body">
+              <h3>Radiance of Claire</h3>
+              <p>
+                Soft natural light, muted pastel sage foliage, and dreamy editorial glow
+                matched directly to RedArt.studio's signature Lightroom color profile.
+              </p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-visual v-family">
+              <span class="pill">Lifestyle · Daylight</span>
+            </div>
+            <div class="card-body">
+              <h3>The Family Bonding</h3>
+              <p>
+                Bright, sunlit home moments — cooking in the kitchen and unwinding together
+                in the living room, preserved in warm broad-daylight tones.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="services">
+        <div class="section-head">
+          <div>
+            <span>What We Create</span>
+            <h2>Studio Craft</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="service-card">
+            <div class="service-num">01</div>
+            <h3>Portrait &amp; Editorial Photography</h3>
+            <p>
+              Natural-light portrait sessions finished with bespoke Lightroom color grading,
+              refined skin tones, and timeless filmic depth.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-num">02</div>
+            <h3>Cinematic Wedding Trailers &amp; Reels</h3>
+            <p>
+              Beat-synced highlight reels and emotional trailers crafted for Instagram,
+              Facebook, and YouTube Shorts.
+            </p>
+          </div>
+          <div class="service-card">
+            <div class="service-num">03</div>
+            <h3>Family &amp; Lifestyle Stories</h3>
+            <p>
+              Authentic, candid storytelling at home or outdoors — capturing everyday warmth
+              in luminous daylight.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="cta-box">
+          <span class="eyebrow">Let's Create Together</span>
+          <h2>Ready to capture your story?</h2>
+          <p>
+            Reach out to RedArt.studio (RedArt Fotos) for weddings, portrait shoots, family
+            sessions, and custom cinematic reels.
+          </p>
+          <a href="mailto:richard.pagulayan@gmail.com" class="btn btn-primary"
+            >Get in Touch</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 RedArt.studio · RedArt Fotos. All rights reserved.</p>
+    </footer>
+  </body>
+</html>
