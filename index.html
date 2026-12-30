@@ -1944,7 +1944,6 @@
             <div>
               <div class="rate-kicker">01 / Engagement Session</div>
               <h3>Pre-Wedding &amp; Prenup</h3>
-              <div class="rate-price">$500<span>CAD</span></div>
               <p class="rate-sub">3 hours minimum · On-location session</p>
               <ul class="rate-list">
                 <li>3 hours minimum Pre-Wedding / Prenup session</li>
@@ -1964,7 +1963,6 @@
             <div>
               <div class="rate-kicker">02 / Full Coverage</div>
               <h3>The Big Day Wedding</h3>
-              <div class="rate-price">$2,000<span>CAD</span></div>
               <p class="rate-sub">Preparation, ceremony &amp; reception / party</p>
               <ul class="rate-list">
                 <li>Two photographers</li>
@@ -1998,7 +1996,7 @@
                 inside a signature engraved RedArt.studio wooden keepsake box.
               </p>
               <button type="button" class="c-btn" data-open-quote="bundle" style="width: 100%;">
-                Bundle Both ($2,500 CAD) →
+                Bundle Both Packages →
               </button>
             </div>
           </aside>
@@ -2181,7 +2179,7 @@
 
           <label class="pkg-option">
             <div class="pkg-left">
-              <input type="checkbox" id="pkgBigDay" value="2000" checked />
+              <input type="checkbox" id="pkgBigDay" value="3500" checked />
               <div>
                 <div class="pkg-name">The Big Day Wedding</div>
                 <div class="pkg-detail">
@@ -2189,7 +2187,7 @@
                 </div>
               </div>
             </div>
-            <div class="pkg-price">$2,000</div>
+            <div class="pkg-price">$3,500</div>
           </label>
 
           <label class="pkg-option">
@@ -2232,7 +2230,7 @@
 
           <div class="quote-total-bar">
             <small>Estimated Total</small>
-            <div class="quote-total-amount" id="quoteTotal">$2,000 CAD</div>
+            <div class="quote-total-amount" id="quoteTotal">$3,500 CAD</div>
           </div>
         </div>
 
@@ -2486,7 +2484,7 @@
 
       function updateQuoteTotal() {
         let total = 0;
-        if (pkgBigDay.checked) total += 2000;
+        if (pkgBigDay.checked) total += 3500;
         if (pkgPrenup.checked) total += 500;
         if (pkgReel.checked) total += 450;
         total += extraHours * 150;
@@ -2575,7 +2573,7 @@
         const fd = new FormData(inquiryForm);
         const total = updateQuoteTotal();
         const selected = [];
-        if (pkgBigDay.checked) selected.push("The Big Day Wedding ($2,000 CAD)");
+        if (pkgBigDay.checked) selected.push("The Big Day Wedding ($3,500 CAD)");
         if (pkgPrenup.checked) selected.push("Pre-Wedding / Prenup Session, 3 hrs min ($500 CAD)");
         if (pkgReel.checked) selected.push("Cinema Highlight Reel / Trailer (+$450 CAD)");
         if (extraHours > 0) selected.push(`Extra Coverage: ${extraHours} hr(s) (+$${extraHours * 150} CAD)`);
