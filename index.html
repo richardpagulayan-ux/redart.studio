@@ -2734,14 +2734,14 @@
         formStatus.className = "form-status";
         formStatus.textContent = "";
 
-        const fields = {
+        const payload = {
+          access_key: "8a770a3a-240c-4b1a-9768-dc57b9c8d33a",
+          subject: `RedArt.studio Quotation (${totalLabel}) — ${clientName}`,
+          from_name: "RedArt.studio Website",
+          replyto: clientEmail,
+          botcheck: "",
           name: clientName,
           email: clientEmail,
-          _replyto: clientEmail,
-          _subject: `RedArt.studio Quotation (${totalLabel}) — ${clientName}`,
-          _template: "table",
-          _captcha: "false",
-          _next: "https://redart.studio/",
           "Event Date": eventDate,
           "Event Time": eventTime,
           "City / Venue": location,
@@ -2750,49 +2750,20 @@
           "Notes / Vision": notes
         };
 
-        const submitStandardForm = () => {
-          const form = document.createElement("form");
-          form.method = "POST";
-          form.action = "https://formsubmit.co/richard.pagulayan@gmail.com";
-          form.target = "_blank";
-          form.style.display = "none";
-          Object.entries(fields).forEach(([k, v]) => {
-            const inp = document.createElement("input");
-            inp.type = "hidden";
-            inp.name = k;
-            inp.value = v;
-            form.appendChild(inp);
-          });
-          document.body.appendChild(form);
-          form.submit();
-          setTimeout(() => form.remove(), 1000);
-        };
-
         try {
-          const postData = new FormData();
-          Object.entries(fields).forEach(([k, v]) => postData.append(k, v));
-
-          const res = await fetch("https://formsubmit.co/ajax/richard.pagulayan@gmail.com", {
+          const res = await fetch("https://api.web3forms.com/submit", {
             method: "POST",
             headers: {
+              "Content-Type": "application/json",
               Accept: "application/json"
             },
-            body: postData
+            body: JSON.stringify(payload)
           });
 
           const data = await res.json().catch(() => ({}));
-          const okSuccess = data && (data.success === true || data.success === "true");
 
-          if (!res.ok || !okSuccess) {
-            const msg = String((data && data.message) || `HTTP ${res.status}`);
-            if (/activat|confirm/i.test(msg)) {
-              submitStandardForm();
-              formStatus.className = "form-status error";
-              formStatus.textContent =
-                "1-time activation needed for redart.studio — we opened FormSubmit in a new tab and sent an 'Activate Form' email to richard.pagulayan@gmail.com (check Inbox/Spam). Click Activate once, and all future requests will send silently!";
-              return;
-            }
-            throw new Error(msg);
+          if (!res.ok || !data || data.success !== true) {
+            throw new Error((data && data.message) || `HTTP ${res.status}`);
           }
 
           formStatus.className = "form-status success";
@@ -2806,10 +2777,9 @@
           extraHours = 0;
           updateQuoteTotal();
         } catch (err) {
-          submitStandardForm();
-          formStatus.className = "form-status success";
+          formStatus.className = "form-status error";
           formStatus.textContent =
-            "Submitting your quotation via FormSubmit in a new tab (if this is the first time on redart.studio, confirm the 1-time activation email in Gmail).";
+            `Could not send automatically (${err && err.message ? err.message : "network error"}). Please email richard.pagulayan@gmail.com directly.`;
         } finally {
           submitQuoteBtn.disabled = false;
           submitQuoteBtn.textContent = "Send Custom Quotation Request →";
