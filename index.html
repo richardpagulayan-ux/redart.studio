@@ -2285,11 +2285,21 @@
           <div class="form-row-2">
             <div class="field">
               <label for="inqDate">Event Date</label>
-              <input id="inqDate" name="date" type="text" placeholder="e.g. Oct 2026" />
+              <input id="inqDate" name="date" type="date" />
             </div>
             <div class="field">
               <label for="inqLocation">City / Venue</label>
               <input id="inqLocation" name="location" type="text" placeholder="e.g. Fort St. John, BC" />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="inqStartTime">Start Time</label>
+              <input id="inqStartTime" name="startTime" type="time" />
+            </div>
+            <div class="field">
+              <label for="inqEndTime">End Time</label>
+              <input id="inqEndTime" name="endTime" type="time" />
             </div>
           </div>
           <div class="field">
@@ -2633,6 +2643,18 @@
         const clientName = String(fd.get("name") || "").trim();
         const clientEmail = String(fd.get("email") || "").trim();
         const eventDate = String(fd.get("date") || "Flexible").trim();
+        const fmtTime = (t) => {
+          if (!t || !t.includes(":")) return "";
+          const [hStr, m] = t.split(":");
+          const h = parseInt(hStr, 10);
+          const ampm = h >= 12 ? "PM" : "AM";
+          const h12 = h % 12 || 12;
+          return `${h12}:${m} ${ampm}`;
+        };
+        const startFmt = fmtTime(String(fd.get("startTime") || "").trim());
+        const endFmt = fmtTime(String(fd.get("endTime") || "").trim());
+        const eventTime =
+          startFmt && endFmt ? `${startFmt} – ${endFmt}` : startFmt || endFmt || "TBD";
         const location = String(fd.get("location") || "TBD").trim();
         const notes = String(fd.get("message") || "").trim();
 
@@ -2654,7 +2676,10 @@
               _replyto: clientEmail,
               _subject: `RedArt.studio Quotation (${totalLabel}) — ${clientName}`,
               _template: "table",
+              _captcha: "false",
+              _honey: "",
               "Event Date": eventDate,
+              "Event Time": eventTime,
               "City / Venue": location,
               "Selected Packages": selected.length ? selected.join(" | ") : "Custom Inquiry",
               "Estimated Total": totalLabel,
@@ -2662,7 +2687,19 @@
             })
           });
 
-          if (!res.ok) throw new Error("Request failed");
+          const data = await res.json().catch(() => ({}));
+          const okSuccess = data && (data.success === true || data.success === "true");
+
+          if (!res.ok || !okSuccess) {
+            const msg = String((data && data.message) || "");
+            if (/activat/i.test(msg)) {
+              formStatus.className = "form-status error";
+              formStatus.textContent =
+                "Form activation required for redart.studio — please check richard.pagulayan@gmail.com (including Spam/Promotions) for the FormSubmit 'Activate Form' email, click it once, then submit again.";
+              return;
+            }
+            throw new Error(msg || "Request failed");
+          }
 
           formStatus.className = "form-status success";
           formStatus.textContent =
@@ -2680,7 +2717,7 @@
             "Could not send automatically right now. Opening your email app as backup...";
           const subject = encodeURIComponent(`RedArt.studio Quotation (${totalLabel}) — ${clientName}`);
           const body = encodeURIComponent(
-            `Name: ${clientName}\nEmail: ${clientEmail}\nEvent Date: ${eventDate}\nCity / Venue: ${location}\n\nSelected Packages:\n${selected.join("\n")}\n\nEstimated Total: ${totalLabel}\n\nNotes:\n${notes}`
+            `Name: ${clientName}\nEmail: ${clientEmail}\nEvent Date: ${eventDate}\nEvent Time: ${eventTime}\nCity / Venue: ${location}\n\nSelected Packages:\n${selected.join("\n")}\n\nEstimated Total: ${totalLabel}\n\nNotes:\n${notes}`
           );
           window.location.href = `mailto:richard.pagulayan@gmail.com?subject=${subject}&body=${body}`;
         } finally {
