@@ -1111,50 +1111,16 @@
       }
 
       .drawer-keepsake {
-        display: grid;
-        grid-template-columns: 128px 1fr;
-        gap: 14px;
-        align-items: center;
-        background: var(--soft-panel);
         border: 1px solid var(--line);
-        padding: 10px;
+        background: var(--soft-panel);
         margin-bottom: 16px;
+        overflow: hidden;
       }
 
       .drawer-keepsake img {
         width: 100%;
-        aspect-ratio: 3 / 2;
-        object-fit: cover;
+        height: auto;
         display: block;
-      }
-
-      .drawer-keepsake-kicker {
-        font-size: 10px;
-        font-weight: 500;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--muted);
-        margin-bottom: 3px;
-      }
-
-      .drawer-keepsake-title {
-        font-family: "Instrument Serif", "Cormorant Garamond", Georgia, serif;
-        font-size: 20px;
-        line-height: 1.1;
-        margin-bottom: 4px;
-      }
-
-      .drawer-keepsake p {
-        font-size: 12px;
-        line-height: 1.4;
-        color: var(--muted);
-      }
-
-      @media (max-width: 480px) {
-        .drawer-keepsake {
-          grid-template-columns: 96px 1fr;
-          gap: 12px;
-        }
       }
 
       /* Quotation Calculator Controls */
@@ -2226,11 +2192,6 @@
             alt="RedArt.studio Customized Wooden USB Box and loose prints"
             loading="lazy"
           />
-          <div>
-            <div class="drawer-keepsake-kicker">Included with Big Day Wedding</div>
-            <div class="drawer-keepsake-title">Customized Wooden USB Box</div>
-            <p>Handcrafted engraved keepsake box with curated loose prints &amp; USB delivery.</p>
-          </div>
         </div>
 
         <!-- Interactive Quotation Calculator -->
