@@ -440,15 +440,28 @@
         position: absolute;
         inset: 0;
         opacity: 0;
-        transition: opacity 0.9s ease, transform 0.9s var(--ease);
+        transform: translateX(100%);
+        z-index: 1;
+        transition: none;
+        will-change: transform, opacity;
       }
 
       .slide-stack img.active {
         opacity: 1;
+        transform: translateX(0);
+        z-index: 2;
+        transition: transform 0.85s var(--ease), opacity 0.6s ease;
       }
 
-      .gallery-card:hover .gallery-media-box img,
-      .story-item:hover .story-media-wrap img {
+      .slide-stack img.leaving {
+        opacity: 0.35;
+        transform: translateX(-100%);
+        z-index: 1;
+        transition: transform 0.85s var(--ease), opacity 0.6s ease;
+      }
+
+      .gallery-card:hover .gallery-media-box:not(.slide-stack) img,
+      .story-item:hover .story-media-wrap:not(.slide-stack) img {
         transform: scale(1.03);
       }
 
@@ -2357,20 +2370,43 @@
         { passive: true }
       );
 
-      // Auto-cycling editorial slideshows
-      if (!prefersReduced) {
-        document.querySelectorAll(".slide-stack[data-cycle]").forEach((stack) => {
-          const imgs = stack.querySelectorAll("img");
-          if (imgs.length < 2) return;
-          let idx = 0;
-          const delay = parseInt(stack.dataset.cycle || "4000", 10);
-          setInterval(() => {
-            imgs[idx].classList.remove("active");
-            idx = (idx + 1) % imgs.length;
-            imgs[idx].classList.add("active");
-          }, delay);
+      // Auto-sliding editorial slideshows (horizontal glide)
+      document.querySelectorAll(".slide-stack[data-cycle]").forEach((stack) => {
+        const imgs = Array.from(stack.querySelectorAll("img"));
+        if (imgs.length < 2) return;
+        let idx = 0;
+        let paused = false;
+        const delay = parseInt(stack.dataset.cycle || "4000", 10);
+
+        stack.addEventListener("mouseenter", () => {
+          paused = true;
         });
-      }
+        stack.addEventListener("mouseleave", () => {
+          paused = false;
+        });
+
+        setInterval(() => {
+          if (paused) return;
+          const prev = imgs[idx];
+          idx = (idx + 1) % imgs.length;
+          const next = imgs[idx];
+
+          imgs.forEach((im) => {
+            if (im !== prev && im !== next) {
+              im.classList.remove("active", "leaving");
+            }
+          });
+          prev.classList.remove("active");
+          prev.classList.add("leaving");
+          next.classList.remove("leaving");
+          void next.offsetWidth;
+          next.classList.add("active");
+
+          setTimeout(() => {
+            prev.classList.remove("leaving");
+          }, 900);
+        }, delay);
+      });
 
       // Portfolio Index Overlay
       const indexOverlay = document.getElementById("indexOverlay");
@@ -2437,7 +2473,7 @@
         link.addEventListener("click", () => applyStoryFilter(link.dataset.footerFilter));
       });
 
-      // Interactive Multi-Slide Lightbox
+      // Interactive Multi-Slide Lightbox (with auto-slide)
       const lightbox = document.getElementById("lightbox");
       const lbImg = document.getElementById("lbImg");
       const lbCat = document.getElementById("lbCat");
@@ -2451,9 +2487,35 @@
 
       let currentSlides = [];
       let currentSlideIdx = 0;
+      let lbAutoTimer = null;
+      let lbHoverPaused = false;
+
+      function stopLightboxAuto() {
+        if (lbAutoTimer) {
+          clearInterval(lbAutoTimer);
+          lbAutoTimer = null;
+        }
+      }
+
+      function startLightboxAuto() {
+        stopLightboxAuto();
+        if (currentSlides.length <= 1) return;
+        lbAutoTimer = setInterval(() => {
+          if (lbHoverPaused || !lightbox.classList.contains("open")) return;
+          currentSlideIdx = (currentSlideIdx + 1) % currentSlides.length;
+          renderSlide();
+        }, 3500);
+      }
 
       function renderSlide() {
+        lbImg.style.opacity = "0.25";
+        lbImg.style.transform = "translateX(14px)";
         lbImg.src = currentSlides[currentSlideIdx];
+        requestAnimationFrame(() => {
+          lbImg.style.transition = "transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease";
+          lbImg.style.opacity = "1";
+          lbImg.style.transform = "translateX(0)";
+        });
         if (currentSlides.length > 1) {
           lbNav.classList.remove("hidden");
           const cur = String(currentSlideIdx + 1).padStart(2, "0");
@@ -2475,22 +2537,33 @@
         lightbox.classList.add("open");
         lightbox.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
+        startLightboxAuto();
       }
 
       function closeLightbox() {
+        stopLightboxAuto();
         lightbox.classList.remove("open");
         lightbox.setAttribute("aria-hidden", "true");
         document.body.style.overflow = "";
       }
 
+      lbImg.addEventListener("mouseenter", () => {
+        lbHoverPaused = true;
+      });
+      lbImg.addEventListener("mouseleave", () => {
+        lbHoverPaused = false;
+      });
+
       lbPrev.addEventListener("click", () => {
         currentSlideIdx = (currentSlideIdx - 1 + currentSlides.length) % currentSlides.length;
         renderSlide();
+        startLightboxAuto();
       });
 
       lbNext.addEventListener("click", () => {
         currentSlideIdx = (currentSlideIdx + 1) % currentSlides.length;
         renderSlide();
+        startLightboxAuto();
       });
 
       document.querySelectorAll(".gallery-card, .story-item").forEach((el) => {
@@ -2663,42 +2736,65 @@
         formStatus.className = "form-status";
         formStatus.textContent = "";
 
+        const fields = {
+          name: clientName,
+          email: clientEmail,
+          _replyto: clientEmail,
+          _subject: `RedArt.studio Quotation (${totalLabel}) — ${clientName}`,
+          _template: "table",
+          _captcha: "false",
+          _next: "https://redart.studio/",
+          "Event Date": eventDate,
+          "Event Time": eventTime,
+          "City / Venue": location,
+          "Selected Packages": selected.length ? selected.join(" | ") : "Custom Inquiry",
+          "Estimated Total": totalLabel,
+          "Notes / Vision": notes
+        };
+
+        const submitStandardForm = () => {
+          const form = document.createElement("form");
+          form.method = "POST";
+          form.action = "https://formsubmit.co/richard.pagulayan@gmail.com";
+          form.target = "_blank";
+          form.style.display = "none";
+          Object.entries(fields).forEach(([k, v]) => {
+            const inp = document.createElement("input");
+            inp.type = "hidden";
+            inp.name = k;
+            inp.value = v;
+            form.appendChild(inp);
+          });
+          document.body.appendChild(form);
+          form.submit();
+          setTimeout(() => form.remove(), 1000);
+        };
+
         try {
+          const postData = new FormData();
+          Object.entries(fields).forEach(([k, v]) => postData.append(k, v));
+
           const res = await fetch("https://formsubmit.co/ajax/richard.pagulayan@gmail.com", {
             method: "POST",
             headers: {
-              "Content-Type": "application/json",
               Accept: "application/json"
             },
-            body: JSON.stringify({
-              name: clientName,
-              email: clientEmail,
-              _replyto: clientEmail,
-              _subject: `RedArt.studio Quotation (${totalLabel}) — ${clientName}`,
-              _template: "table",
-              _captcha: "false",
-              _honey: "",
-              "Event Date": eventDate,
-              "Event Time": eventTime,
-              "City / Venue": location,
-              "Selected Packages": selected.length ? selected.join(" | ") : "Custom Inquiry",
-              "Estimated Total": totalLabel,
-              "Notes / Vision": notes
-            })
+            body: postData
           });
 
           const data = await res.json().catch(() => ({}));
           const okSuccess = data && (data.success === true || data.success === "true");
 
           if (!res.ok || !okSuccess) {
-            const msg = String((data && data.message) || "");
-            if (/activat/i.test(msg)) {
+            const msg = String((data && data.message) || `HTTP ${res.status}`);
+            if (/activat|confirm/i.test(msg)) {
+              submitStandardForm();
               formStatus.className = "form-status error";
               formStatus.textContent =
-                "Form activation required for redart.studio — please check richard.pagulayan@gmail.com (including Spam/Promotions) for the FormSubmit 'Activate Form' email, click it once, then submit again.";
+                "1-time activation needed for redart.studio — we opened FormSubmit in a new tab and sent an 'Activate Form' email to richard.pagulayan@gmail.com (check Inbox/Spam). Click Activate once, and all future requests will send silently!";
               return;
             }
-            throw new Error(msg || "Request failed");
+            throw new Error(msg);
           }
 
           formStatus.className = "form-status success";
@@ -2712,14 +2808,10 @@
           extraHours = 0;
           updateQuoteTotal();
         } catch (err) {
-          formStatus.className = "form-status error";
+          submitStandardForm();
+          formStatus.className = "form-status success";
           formStatus.textContent =
-            "Could not send automatically right now. Opening your email app as backup...";
-          const subject = encodeURIComponent(`RedArt.studio Quotation (${totalLabel}) — ${clientName}`);
-          const body = encodeURIComponent(
-            `Name: ${clientName}\nEmail: ${clientEmail}\nEvent Date: ${eventDate}\nEvent Time: ${eventTime}\nCity / Venue: ${location}\n\nSelected Packages:\n${selected.join("\n")}\n\nEstimated Total: ${totalLabel}\n\nNotes:\n${notes}`
-          );
-          window.location.href = `mailto:richard.pagulayan@gmail.com?subject=${subject}&body=${body}`;
+            "Submitting your quotation via FormSubmit in a new tab (if this is the first time on redart.studio, confirm the 1-time activation email in Gmail).";
         } finally {
           submitQuoteBtn.disabled = false;
           submitQuoteBtn.textContent = "Send Custom Quotation Request →";
